@@ -4,13 +4,18 @@ An English, responsive academic homepage for [mingchaoxu.github.io](https://ming
 
 ## Structure
 
-- `index.html` — academic profile, news, selected projects, publication, experience, and education
+- `index.html` — academic profile, news, selected projects, publications, experience, and education
 - `styles.css` — restrained academic layout with responsive desktop and mobile views
 - `script.js` — mobile navigation and active section navigation
 - `assets/mingchao-xu.jpg` — current profile photo
 - `assets/icons/` — local contact icons for email, Google Scholar, and GitHub
 
 The site is plain HTML, CSS, and JavaScript. It requires no package installation or build step and can be deployed directly from the repository root with GitHub Pages.
+
+## Publication figures
+
+- `assets/see-challenge-low-light-comparison.png` — [SEE Challenge, Figure 2](https://arxiv.org/html/2609.29347v1#S3.F2), cropped to the low-to-normal comparison.
+- `assets/event-imaging-survey-overview.svg` — [From Events to Enhancement, Figure 1](https://arxiv.org/html/2505.05488v2#S1.F1), Yunfan Lu et al., [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 ## Privacy decision
 

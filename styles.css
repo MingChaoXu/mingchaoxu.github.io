@@ -415,6 +415,10 @@ button {
   transition: box-shadow 160ms ease, transform 160ms ease;
 }
 
+.publication-card + .publication-card {
+  margin-top: 20px;
+}
+
 .publication-card:hover {
   box-shadow: 0 13px 30px rgba(16, 43, 73, 0.11);
   transform: translateY(-2px);
@@ -464,6 +468,21 @@ button {
   object-position: center;
 }
 
+.publication-preview--natural {
+  aspect-ratio: auto;
+  padding: clamp(8px, 2vw, 16px);
+}
+
+.publication-preview--natural .publication-badge {
+  position: static;
+  margin-bottom: 12px;
+}
+
+.publication-preview--natural .publication-figure {
+  height: auto;
+  object-fit: contain;
+}
+
 .publication-card-body {
   padding: 22px 25px 24px;
 }
@@ -475,7 +494,8 @@ button {
 
 .authors,
 .publication-venue,
-.publication-keywords {
+.publication-keywords,
+.publication-summary {
   margin: 10px 0 0;
   font-size: 0.86rem;
   line-height: 1.55;
@@ -496,7 +516,8 @@ button {
 }
 
 .publication-venue,
-.publication-keywords {
+.publication-keywords,
+.publication-summary {
   color: var(--muted);
 }
 

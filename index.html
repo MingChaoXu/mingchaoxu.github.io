@@ -18,7 +18,7 @@
     <meta property="og:image" content="https://mingchaoxu.github.io/assets/mingchao-xu.jpg" />
     <title>Mingchao Xu — Applied AI Researcher</title>
     <link rel="icon" href="./assets/mingchao-xu.jpg" />
-    <link rel="stylesheet" href="./styles.css?v=20260724-news-emphasis" />
+    <link rel="stylesheet" href="./styles.css?v=20261218-publication-badges" />
     <script src="./script.js" defer></script>
   </head>
   <body>
@@ -104,8 +104,12 @@
         </header>
         <div class="news-list">
           <article class="news-item">
+            <time datetime="2026-12">2026.12</time>
+            <p>🎉🎉 One paper accepted at <strong>ICLR 2027</strong>.</p>
+          </article>
+          <article class="news-item">
             <time datetime="2026-08">2026.08</time>
-            <p>🎉🎉 Two papers have been accepted to the <strong>ECCV 2026 Workshop</strong>: “<strong><a href="https://openreview.net/forum?id=ck7hdNOUFU" target="_blank" rel="noreferrer">SEE Challenge: Event-Guided Brightness Adjustment under Broad Lighting — Methods and Results</a></strong>” and “<strong><a href="https://openreview.net/forum?id=YVt3DnW2wQ" target="_blank" rel="noreferrer">From Events to Enhancement: A Survey on Event-Based Imaging Technologies</a></strong>”.</p>
+            <p>🎉🎉 Two papers accepted at <strong><a href="#publications">ECCVW 2026</a></strong>.</p>
           </article>
           <article class="news-item">
             <time datetime="2026-04">2026.04</time>
@@ -249,6 +253,61 @@
         </header>
 
         <article class="publication-card">
+          <figure class="publication-preview publication-preview--natural">
+            <div class="publication-badge" aria-hidden="true">ECCV W 2026</div>
+            <img
+              class="publication-figure"
+              src="assets/see-challenge-low-light-comparison.png"
+              alt="SEE Challenge low-to-normal comparison: events, underexposed input, reference, and restored outputs"
+              width="806"
+              height="504"
+              loading="lazy"
+              decoding="async"
+            >
+          </figure>
+
+          <div class="publication-card-body">
+            <h3>SEE Challenge: Event-Guided Brightness Adjustment under Broad Lighting &mdash; Methods and Results</h3>
+            <p class="authors">
+              Yunfan Lu, <strong>Mingchao Xu</strong>, Hanyu Zhou, Shaoyu Liu, Haoyue Liu, Peiqi Duan, Shihan Peng,
+              Yinqiang Zheng, Boxin Shi, Kuk-Jin Yoon, Gim Hee Lee, Hui Xiong, Davide Scaramuzza
+            </p>
+            <p class="publication-venue"><strong>ECCVW 2026</strong> · Challenge Report</p>
+            <p class="publication-summary">Compares how challenge submissions use event data to restore RGB images under low light, overexposure, and mixed lighting.</p>
+            <div class="paper-links">
+              <a href="https://arxiv.org/abs/2609.29347" target="_blank" rel="noreferrer" aria-label="arXiv: SEE Challenge">arXiv</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="publication-card">
+          <figure class="publication-preview publication-preview--natural">
+            <div class="publication-badge" aria-hidden="true">ECCV W 2026</div>
+            <img
+              class="publication-figure"
+              src="assets/event-imaging-survey-overview.svg"
+              alt="Survey overview connecting imaging models and sensors to image and video enhancement and advanced event-based imaging tasks"
+              width="692"
+              height="240"
+              loading="lazy"
+              decoding="async"
+            >
+          </figure>
+
+          <div class="publication-card-body">
+            <h3>From Events to Enhancement: A Survey on Event-Based Imaging Technologies</h3>
+            <p class="authors">
+              Yunfan Lu, Xiaogang Xu, Pengteng Li, Yusheng Wang, Yi Cui, Huizai Yao, <strong>Mingchao Xu</strong>, Hui Xiong
+            </p>
+            <p class="publication-venue"><strong>ECCVW 2026</strong> · Survey</p>
+            <p class="publication-summary">Surveys event-based image and video enhancement, from sensor fundamentals to emerging applications and open problems.</p>
+            <div class="paper-links">
+              <a href="https://arxiv.org/abs/2505.05488" target="_blank" rel="noreferrer" aria-label="arXiv: From Events to Enhancement">arXiv</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="publication-card">
           <figure class="publication-preview">
             <div class="publication-badge">ICFHR 2020 <span>Oral</span></div>
             <img
@@ -339,7 +398,7 @@
     <footer class="site-footer">
       <div class="footer-inner">
         <span>© <span id="current-year"></span> Mingchao Xu</span>
-        <span>Last updated July 2026</span>
+        <span>Last updated December 2026</span>
         <a href="#about">Back to top</a>
       </div>
     </footer>
