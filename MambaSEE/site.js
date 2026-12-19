@@ -58,6 +58,20 @@ const video = document.querySelector('#supplementary-player');
 const chapters = document.querySelector('#video-chapters');
 const videoStatus = document.querySelector('#video-status');
 
+if (video?.dataset.poster) {
+  const loadPoster = () => { video.poster = video.dataset.poster; };
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      loadPoster();
+      observer.disconnect();
+    }, { rootMargin: '320px' });
+    observer.observe(video);
+  } else {
+    loadPoster();
+  }
+}
+
 if (video && chapters && videoStatus) {
   let chapterRequest = 0;
   chapters.hidden = false;

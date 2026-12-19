@@ -13,14 +13,15 @@
     <meta name="citation_pdf_url" content="https://openreview.net/pdf?id=tppSfpxbWH">
     <link rel="canonical" href="https://mingchaoxu.github.io/MambaSEE/">
     <link rel="stylesheet" href="styles.css">
+    <link rel="preload" as="image" href="assets/see-075-restored.webp" fetchpriority="high">
     <script src="site.js" defer></script>
     <title>MambaSEE: Event-Guided Broad-Range Brightness Restoration</title>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <header class="site-header">
+    <header id="top" class="site-header">
       <div class="topbar wrap">
-        <a class="home-link" href="../">Mingchao Xu <span aria-hidden="true">/</span> Research</a>
+        <a class="home-link" href="#top" translate="no">MambaSEE</a>
         <nav aria-label="On this page">
           <a href="#abstract">Abstract</a>
           <a href="#method">Method</a>
@@ -44,6 +45,11 @@
             </p>
             <h1><span translate="no">MambaSEE:</span> Event-Guided Broad-Range Brightness Restoration</h1>
             <p class="lede">Restore frames across low, normal, and high light by combining RGB appearance, event measurements, and a short causal history.</p>
+            <p class="author-sites">
+              <span>Author websites:</span>
+              <a href="https://yunfanlu.github.io/">Yunfan Lu</a>
+              <a href="https://mingchaoxu.github.io/">Mingchao Xu</a>
+            </p>
             <div class="actions">
               <a class="button primary" href="https://openreview.net/forum?id=tppSfpxbWH">Paper on OpenReview <span aria-hidden="true">&nearr;</span></a>
               <a class="button secondary" href="#video">Watch the Video <span aria-hidden="true">&darr;</span></a>
@@ -54,16 +60,16 @@
             <div class="comparison-toolbar">
               <span class="scene-kicker">SEE-600K / Test Scenes</span>
               <div class="scene-options" role="group" aria-label="Input lighting" hidden>
-                <button type="button" aria-pressed="true" data-input="assets/see-075-input.png" data-restored="assets/see-075-restored.png"
+                <button type="button" aria-pressed="true" data-input="assets/see-075-input.png" data-restored="assets/see-075-restored.webp"
                   data-subject="printed ICLR lettering" data-caption="Scene 075 &middot; Low to normal &middot; 27.96 dB / 0.868 SSIM">Low Light</button>
-                <button type="button" aria-pressed="false" data-input="assets/see-065-input.png" data-restored="assets/see-065-restored.png"
+                <button type="button" aria-pressed="false" data-input="assets/see-065-input.webp" data-restored="assets/see-065-restored.webp"
                   data-subject="an indoor display" data-caption="Scene 065 &middot; High to normal &middot; 29.58 dB / 0.922 SSIM">High Light</button>
               </div>
             </div>
             <div class="comparison-viewport">
-              <img class="comparison-input" src="assets/see-075-input.png" width="346" height="260" fetchpriority="high"
+              <img class="comparison-input" src="assets/see-075-input.png" width="346" height="260" decoding="async"
                 alt="Original underexposed frame of printed ICLR lettering">
-              <img class="comparison-restored" src="assets/see-075-restored.png" width="346" height="260" fetchpriority="high"
+              <img class="comparison-restored" src="assets/see-075-restored.webp" width="346" height="260" fetchpriority="high" decoding="async"
                 alt="MambaSEE restoration of printed ICLR lettering">
               <div class="comparison-labels" aria-hidden="true"><span>Restored</span><span>RGB Input</span></div>
               <span class="comparison-divider" aria-hidden="true"></span>
@@ -79,7 +85,7 @@
 
       <div class="wrap">
         <figure class="paper-figure paper-teaser">
-          <img src="assets/teaser.jpg" width="1705" height="540" loading="lazy"
+          <img src="assets/teaser-preview.webp" width="1280" height="405" loading="lazy" fetchpriority="low" decoding="async"
             alt="A toy scene shows schematic spatial context and restoration examples for convolution, Swin, and MambaSEE's global state-space block. An adjacent chart compares average PSNR and weight storage.">
           <figcaption>
             <span><strong>Figure 1.</strong> Spatial context, restoration detail, and the accuracy&ndash;storage trade-off. Shaded regions are schematic, not measured receptive fields.</span>
@@ -112,7 +118,7 @@
             <p>Model space globally, carry forward a short history, and decode locally. The input window ends at the frame being restored.</p>
           </div>
           <figure class="paper-figure">
-            <img src="assets/architecture.png" width="1705" height="703" loading="lazy"
+            <img src="assets/architecture-preview.webp" width="1280" height="528" loading="lazy" fetchpriority="low" decoding="async"
               alt="MambaSEE takes three frame-event pairs, models each with MASE, fuses their features with a quantized ConvGRU, and decodes the latest frame using a brightness prompt.">
             <figcaption>
               <span><strong>Figure 2.</strong> The spatial encoder, temporal fusion, and brightness-conditioned decoder.</span>
@@ -185,7 +191,7 @@
             <p>The paper also tests one, three, and five input pairs, forward-only propagation, repeated RGB observations, and zero events (Table 4).</p>
           </details>
           <figure class="paper-figure">
-            <img src="assets/comparison.jpg" width="1626" height="762" loading="lazy"
+            <img src="assets/comparison-preview.webp" width="1280" height="600" loading="lazy" fetchpriority="low" decoding="async"
               alt="A SEE-600K low-light scene shown as events, RGB input, ground truth, and restoration by MambaSEE and other methods, with enlarged regions highlighting structural detail.">
             <figcaption>
               <span><strong>Figure 3.</strong> Qualitative comparison on SEE-600K. Labels with &ldquo;(0.5)&rdquo; use a fixed brightness prompt of <var>p</var> = 0.5.</span>
@@ -203,7 +209,7 @@
             <p>Watch the architecture walkthrough, examples from SEE-600K and SDE, and two timestamp-matched SDE comparisons with EvLowLight and SEENet.</p>
           </div>
           <div class="video-layout">
-            <video id="supplementary-player" controls playsinline preload="none" width="1920" height="1080" poster="assets/supplementary-poster.jpg" aria-label="MambaSEE supplementary video">
+            <video id="supplementary-player" controls playsinline preload="none" width="1920" height="1080" data-poster="assets/supplementary-poster.jpg" aria-label="MambaSEE supplementary video">
               <source src="assets/supplementary-v4.mp4" type="video/mp4">
               <a href="assets/supplementary-v4.mp4">Open the supplementary MP4</a>
             </video>
@@ -249,7 +255,7 @@
     <footer class="site-footer">
       <div class="wrap">
         <p>Figures and interactive examples are from the <a href="https://openreview.net/forum?id=tppSfpxbWH">MambaSEE paper</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). The viewer uses test scenes from Figures 6 and 7.</p>
-        <a href="../">Back to Mingchao Xu&rsquo;s homepage &nearr;</a>
+        <a href="#top">Back to Top &uarr;</a>
       </div>
     </footer>
   </body>

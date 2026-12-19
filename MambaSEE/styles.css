@@ -82,8 +82,7 @@ h1, h2, h3 { margin: 0; text-wrap: balance; }
 }
 
 .topbar a:hover { text-decoration: underline; }
-.home-link { gap: .45rem; font-weight: 650; }
-.home-link span { color: var(--stage-muted); }
+.home-link { font-weight: 750; }
 .site-header :focus-visible, .hero-stage :focus-visible { outline-color: var(--light); }
 
 .hero-stage {
@@ -148,6 +147,18 @@ h1 span {
   color: var(--stage-muted);
   text-wrap: pretty;
 }
+
+.author-sites {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .15rem .75rem;
+  margin-top: .7rem;
+  color: var(--stage-muted);
+  font-size: .875rem;
+}
+
+.author-sites a { padding-block: .2rem; color: var(--stage-ink); }
 
 .actions {
   display: flex;
@@ -294,11 +305,6 @@ h1 span {
 }
 
 #reveal-hint { color: var(--stage-muted); font-size: .78rem; }
-
-@media (prefers-reduced-motion: no-preference) {
-  .comparison-stage { animation: stage-in 440ms cubic-bezier(.2, .7, .25, 1) both; }
-  @keyframes stage-in { from { opacity: 0; transform: translateY(10px); } }
-}
 
 .paper-figure {
   margin: 0;
