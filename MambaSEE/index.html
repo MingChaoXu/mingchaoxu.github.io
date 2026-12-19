@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f8f8f4">
+    <meta name="theme-color" content="#102326">
     <meta name="description" content="MambaSEE combines RGB frames and events to restore underexposed, normally exposed, and overexposed images to a target brightness.">
     <meta property="og:title" content="MambaSEE: Event-Guided Broad-Range Brightness Restoration">
     <meta property="og:description" content="Event-guided broad-range brightness restoration with global spatial context and a short causal history.">
@@ -25,27 +25,55 @@
           <a href="#abstract">Abstract</a>
           <a href="#method">Method</a>
           <a href="#results">Results</a>
+          <a href="#video">Video</a>
           <a href="#citation">Citation</a>
         </nav>
       </div>
     </header>
 
     <main id="main" tabindex="-1">
-      <div class="wrap">
-        <header class="hero">
-          <p class="project-label">
-            <span class="venue">ICLR 2027</span>
-          </p>
-          <h1><span translate="no">MambaSEE:</span> Event-Guided Broad-Range Brightness Restoration</h1>
-          <p class="lede">Restore frames across low, normal, and high light by combining RGB appearance, event measurements, and a short causal history.</p>
-          <div class="actions">
-            <a class="button primary" href="https://openreview.net/forum?id=tppSfpxbWH">Paper on OpenReview <span aria-hidden="true">&nearr;</span></a>
-            <a class="button secondary" href="#results">View results <span aria-hidden="true">&darr;</span></a>
-          </div>
-        </header>
+      <div class="hero-stage">
+        <div class="wrap hero-grid">
+          <header class="hero">
+            <p class="project-label"><span class="venue">ICLR 2027</span> Event-Based Vision</p>
+            <h1><span translate="no">MambaSEE:</span> Event-Guided Broad-Range Brightness Restoration</h1>
+            <p class="lede">Restore frames across low, normal, and high light by combining RGB appearance, event measurements, and a short causal history.</p>
+            <div class="actions">
+              <a class="button primary" href="https://openreview.net/forum?id=tppSfpxbWH">Paper on OpenReview <span aria-hidden="true">&nearr;</span></a>
+              <a class="button secondary" href="#video">Watch the Video <span aria-hidden="true">&darr;</span></a>
+            </div>
+          </header>
 
-        <figure class="paper-figure">
-          <img src="assets/teaser.jpg" width="1705" height="540" fetchpriority="high"
+          <figure class="comparison-stage" data-comparison>
+            <div class="comparison-toolbar">
+              <span class="scene-kicker">SEE-600K / Test Scenes</span>
+              <div class="scene-options" role="group" aria-label="Input lighting" hidden>
+                <button type="button" aria-pressed="true" data-input="assets/see-075-input.png" data-restored="assets/see-075-restored.png"
+                  data-subject="printed ICLR lettering" data-caption="Scene 075 &middot; Low to normal &middot; 27.96 dB / 0.868 SSIM">Low Light</button>
+                <button type="button" aria-pressed="false" data-input="assets/see-065-input.png" data-restored="assets/see-065-restored.png"
+                  data-subject="an indoor display" data-caption="Scene 065 &middot; High to normal &middot; 29.58 dB / 0.922 SSIM">High Light</button>
+              </div>
+            </div>
+            <div class="comparison-viewport">
+              <img class="comparison-input" src="assets/see-075-input.png" width="346" height="260" fetchpriority="high"
+                alt="Original underexposed frame of printed ICLR lettering">
+              <img class="comparison-restored" src="assets/see-075-restored.png" width="346" height="260" fetchpriority="high"
+                alt="MambaSEE restoration of printed ICLR lettering">
+              <div class="comparison-labels" aria-hidden="true"><span>Restored</span><span>RGB Input</span></div>
+              <span class="comparison-divider" aria-hidden="true"></span>
+              <input class="comparison-range" type="range" min="0" max="100" value="56" aria-label="Reveal MambaSEE restoration" aria-describedby="reveal-hint" hidden>
+            </div>
+            <figcaption class="comparison-caption">
+              <span id="scene-status" role="status">Scene 075 &middot; Low to normal &middot; 27.96 dB / 0.868 SSIM</span>
+              <span id="reveal-hint" hidden>Drag the divider or use arrow keys to compare.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="wrap">
+        <figure class="paper-figure paper-teaser">
+          <img src="assets/teaser.jpg" width="1705" height="540" loading="lazy"
             alt="A toy scene shows schematic spatial context and restoration examples for convolution, Swin, and MambaSEE's global state-space block. An adjacent chart compares average PSNR and weight storage.">
           <figcaption>
             <span><strong>Figure 1.</strong> Spatial context, restoration detail, and the accuracy&ndash;storage trade-off. Shaded regions are schematic, not measured receptive fields.</span>
@@ -98,20 +126,58 @@
               <p class="section-index" aria-hidden="true">03 / Evaluation</p>
               <h2>Results</h2>
             </div>
-            <p>MambaSEE improves reported PSNR over SEENet in all three SEE-600K lighting conditions. On SDE, it reports an average PSNR of <strong>25.71&nbsp;dB</strong>.</p>
+            <p>The camera-ready paper tests broad-range brightness restoration on SEE-600K and low-light enhancement on SDE. On SEE-600K, MambaSEE gains <strong>2.01, 1.39, and 5.32&nbsp;dB</strong> over SEENet on low-, high-, and normal-light inputs, respectively.</p>
           </div>
-          <div class="results-summary">
-            <table>
-              <caption>SEE-600K PSNR Gain Over SEENet</caption>
-              <thead><tr><th scope="col">Input lighting</th><th scope="col">Gain</th></tr></thead>
+          <div class="benchmarks">
+            <article class="benchmark">
+              <h3>SEE-600K</h3>
+              <p>165 training and 37 test scenes. Each lighting condition targets a registered normal-light frame.</p>
+              <table class="score-table">
+                <caption>Table 1 &middot; Reported PSNR (dB), SSIM, and L<sub>1</sub></caption>
+                <thead><tr><th scope="col">Input</th><th scope="col">Method</th><th scope="col">PSNR</th><th scope="col">SSIM</th><th scope="col">L<sub>1</sub></th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Low</th><td>SEENet</td><td>18.77</td><td>0.6303</td><td>0.0971</td></tr>
+                  <tr class="ours"><th scope="row">Low</th><td>MambaSEE</td><td>20.78</td><td>0.6961</td><td>0.0794</td></tr>
+                  <tr><th scope="row">High</th><td>SEENet</td><td>19.21</td><td>0.6675</td><td>0.0806</td></tr>
+                  <tr class="ours"><th scope="row">High</th><td>MambaSEE</td><td>20.60</td><td>0.6981</td><td>0.0701</td></tr>
+                  <tr><th scope="row">Normal</th><td>SEENet</td><td>20.92</td><td>0.8002</td><td>0.0606</td></tr>
+                  <tr class="ours"><th scope="row">Normal</th><td>MambaSEE</td><td>26.24</td><td>0.8761</td><td>0.0338</td></tr>
+                  <tr><th scope="row">Average</th><td>SEENet</td><td>19.63</td><td>0.6993</td><td>0.0794</td></tr>
+                  <tr class="ours"><th scope="row">Average</th><td>MambaSEE</td><td>22.54</td><td>0.7568</td><td>0.0611</td></tr>
+                </tbody>
+              </table>
+            </article>
+            <article class="benchmark">
+              <h3>SDE</h3>
+              <p>76 training and 15 test sequences. The paper reports indoor and outdoor low-light enhancement separately.</p>
+              <table class="score-table">
+                <caption>Table 2 &middot; Reported PSNR (dB) and SSIM</caption>
+                <thead><tr><th scope="col">Subset</th><th scope="col">Method</th><th scope="col">PSNR</th><th scope="col">SSIM</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Indoor</th><td>SEENet</td><td>22.54</td><td>0.7756</td></tr>
+                  <tr class="ours"><th scope="row">Indoor</th><td>MambaSEE</td><td>25.01</td><td>0.7883</td></tr>
+                  <tr><th scope="row">Outdoor</th><td>SEENet</td><td>24.60</td><td>0.7692</td></tr>
+                  <tr class="ours"><th scope="row">Outdoor</th><td>MambaSEE</td><td>26.40</td><td>0.7798</td></tr>
+                  <tr><th scope="row">Average</th><td>SEENet</td><td>23.57</td><td>0.7724</td></tr>
+                  <tr class="ours"><th scope="row">Average</th><td>MambaSEE</td><td>25.71</td><td>0.7841</td></tr>
+                </tbody>
+              </table>
+            </article>
+          </div>
+          <p class="protocol"><strong>Evaluation protocol.</strong> MambaSEE takes a brightness prompt computed from the normal-light reference and is evaluated at the newest time in the three-pair window. SEENet scores are quoted from the source papers, not from a unified rerun. These tests do not measure automatic exposure selection.</p>
+          <details class="ablation" open>
+            <summary>Quantization and Temporal Ablations</summary>
+            <p>On SEE-600K, the same architecture with W8A8 instead of FP32 in selected temporal convolutions changes average PSNR by <strong>&minus;0.05&nbsp;dB</strong>. The storage figures below are theoretical FP32 equivalents, not measured file sizes.</p>
+            <table class="score-table">
+              <caption>Table 3 &middot; Same architecture, different temporal precision</caption>
+              <thead><tr><th scope="col">ConvGRU precision</th><th scope="col">Eq. storage (M)</th><th scope="col">Mean PSNR (dB)</th></tr></thead>
               <tbody>
-                <tr><th scope="row">Low light</th><td>+2.01&nbsp;dB</td></tr>
-                <tr><th scope="row">Normal light</th><td>+5.32&nbsp;dB</td></tr>
-                <tr><th scope="row">High light</th><td>+1.39&nbsp;dB</td></tr>
+                <tr><th scope="row">FP32</th><td>0.73</td><td>22.59</td></tr>
+                <tr class="ours"><th scope="row">W8A8</th><td>0.48</td><td>22.54</td></tr>
               </tbody>
             </table>
-            <p class="protocol"><strong>Comparison protocol.</strong> These gains use published baseline scores, not a unified rerun across methods. MambaSEE takes a reference-derived target-brightness prompt in the reported evaluations.</p>
-          </div>
+            <p>The paper also tests one, three, and five input pairs, forward-only propagation, repeated RGB observations, and zero events (Table 4).</p>
+          </details>
           <figure class="paper-figure">
             <img src="assets/comparison.jpg" width="1626" height="762" loading="lazy"
               alt="A SEE-600K low-light scene shown as events, RGB input, ground truth, and restoration by MambaSEE and other methods, with enlarged regions highlighting structural detail.">
@@ -122,9 +188,37 @@
           </figure>
         </section>
 
+        <section id="video" class="paper-section">
+          <div class="split section-intro">
+            <div>
+              <p class="section-index" aria-hidden="true">04 / Supplement</p>
+              <h2>Video</h2>
+            </div>
+            <p>Watch the architecture walkthrough, examples from SEE-600K and SDE, and two timestamp-matched SDE comparisons with EvLowLight and SEENet.</p>
+          </div>
+          <div class="video-layout">
+            <video id="supplementary-player" controls playsinline preload="none" width="1920" height="1080" poster="assets/supplementary-poster.jpg" aria-label="MambaSEE supplementary video">
+              <source src="assets/supplementary-v4.mp4" type="video/mp4">
+              <a href="assets/supplementary-v4.mp4">Open the supplementary MP4</a>
+            </video>
+            <div class="video-notes">
+              <p class="section-index">Supplementary Video</p>
+              <p class="video-description">2:15 &middot; 1080p &middot; No audio. The original video predates the camera-ready title. Playback does not measure inference speed.</p>
+              <ol id="video-chapters" class="video-chapters" aria-label="Video chapters" hidden>
+                <li><button type="button" data-seek="6"><span>00:06</span> Architecture</button></li>
+                <li><button type="button" data-seek="14"><span>00:14</span> SEE-600K</button></li>
+                <li><button type="button" data-seek="67"><span>01:07</span> SDE</button></li>
+                <li><button type="button" data-seek="110"><span>01:50</span> Matched Comparisons</button></li>
+              </ol>
+              <p id="video-status" role="status"></p>
+              <a href="assets/supplementary-v4.mp4">Open the MP4 &nearr;</a>
+            </div>
+          </div>
+        </section>
+
         <section id="citation" class="paper-section split">
           <div>
-            <p class="section-index" aria-hidden="true">04 / Reference</p>
+            <p class="section-index" aria-hidden="true">05 / Reference</p>
             <h2>Citation</h2>
           </div>
           <div>
@@ -148,7 +242,7 @@
 
     <footer class="site-footer">
       <div class="wrap">
-        <p>Figures 1&ndash;3 are cropped from the <a href="https://openreview.net/forum?id=tppSfpxbWH">MambaSEE paper</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).</p>
+        <p>Figures and interactive examples are from the <a href="https://openreview.net/forum?id=tppSfpxbWH">MambaSEE paper</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). The viewer uses test scenes from Figures 6 and 7.</p>
         <a href="../">Back to Mingchao Xu&rsquo;s homepage &nearr;</a>
       </div>
     </footer>
