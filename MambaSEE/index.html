@@ -58,13 +58,8 @@
 
           <figure class="comparison-stage" data-comparison>
             <div class="comparison-toolbar">
-              <span class="scene-kicker">SEE-600K / Test Scenes</span>
-              <div class="scene-options" role="group" aria-label="Input lighting" hidden>
-                <button type="button" aria-pressed="true" data-input="assets/see-075-input.png" data-restored="assets/see-075-restored.webp"
-                  data-subject="printed ICLR lettering" data-caption="Scene 075 &middot; Low to normal &middot; 27.96 dB / 0.868 SSIM">Low Light</button>
-                <button type="button" aria-pressed="false" data-input="assets/see-065-input.webp" data-restored="assets/see-065-restored.webp"
-                  data-subject="an indoor display" data-caption="Scene 065 &middot; High to normal &middot; 29.58 dB / 0.922 SSIM">High Light</button>
-              </div>
+              <span class="scene-kicker">SEE-600K / Exposure Lab</span>
+              <button class="detail-toggle" type="button" aria-controls="scene-details" aria-expanded="false" hidden>3&times; Detail Lens</button>
             </div>
             <div class="comparison-viewport">
               <img class="comparison-input" src="assets/see-075-input.png" width="346" height="260" decoding="async"
@@ -74,10 +69,50 @@
               <div class="comparison-labels" aria-hidden="true"><span>Restored</span><span>RGB Input</span></div>
               <span class="comparison-divider" aria-hidden="true"></span>
               <input class="comparison-range" type="range" min="0" max="100" value="56" aria-label="Reveal MambaSEE restoration" aria-describedby="reveal-hint" hidden>
+              <span class="detail-marker" aria-hidden="true"></span>
+              <button class="detail-target" type="button" aria-label="Set the detail lens position" aria-describedby="reveal-hint" hidden></button>
+            </div>
+            <div id="scene-details" class="detail-panel" role="group" aria-label="Synchronized detail crops" hidden>
+              <div>
+                <span>RGB Input &middot; 3&times;</span>
+                <div class="detail-crop"><img width="346" height="260" alt=""></div>
+              </div>
+              <div>
+                <span>Restored &middot; 3&times;</span>
+                <div class="detail-crop"><img width="346" height="260" alt=""></div>
+              </div>
+            </div>
+            <div class="scene-picker" hidden>
+              <div class="scene-picker-heading">
+                <span>Choose a Test Scene</span>
+                <span id="scene-position" aria-hidden="true">01 / 05</span>
+              </div>
+              <div class="scene-options" role="group" aria-label="Test scenes; use left and right arrow keys to switch">
+                <button class="scene-card" type="button" aria-pressed="true" aria-label="Scene 075: indoor low light" data-input="assets/see-075-input.png" data-restored="assets/see-075-restored.webp"
+                  data-subject="printed ICLR lettering" data-caption="Scene 075 &middot; Indoor low to normal &middot; 27.96 dB / 0.868 SSIM">
+                  <span class="scene-thumb" aria-hidden="true"></span><span>075 / Low</span>
+                </button>
+                <button class="scene-card" type="button" aria-pressed="false" aria-label="Scene 018: indoor low light" data-input="assets/see-018-input.png" data-restored="assets/see-018-restored.png"
+                  data-subject="an indoor staircase" data-caption="Scene 018 &middot; Indoor low to normal &middot; 24.69 dB / 0.883 SSIM">
+                  <span class="scene-thumb" aria-hidden="true"></span><span>018 / Low</span>
+                </button>
+                <button class="scene-card" type="button" aria-pressed="false" aria-label="Scene 225: outdoor low light" data-input="assets/see-225-input.png" data-restored="assets/see-225-restored.png"
+                  data-subject="a lit building facade at night" data-caption="Scene 225 &middot; Outdoor low to normal &middot; 22.57 dB / 0.788 SSIM">
+                  <span class="scene-thumb" aria-hidden="true"></span><span>225 / Low</span>
+                </button>
+                <button class="scene-card" type="button" aria-pressed="false" aria-label="Scene 065: indoor high light" data-input="assets/see-065-input.webp" data-restored="assets/see-065-restored.webp"
+                  data-subject="an indoor display" data-caption="Scene 065 &middot; Indoor high to normal &middot; 29.58 dB / 0.922 SSIM">
+                  <span class="scene-thumb" aria-hidden="true"></span><span>065 / High</span>
+                </button>
+                <button class="scene-card" type="button" aria-pressed="false" aria-label="Scene 112: outdoor high light" data-input="assets/see-112-input.png" data-restored="assets/see-112-restored.png"
+                  data-subject="repeating outdoor lines" data-caption="Scene 112 &middot; Outdoor high to normal &middot; 31.11 dB / 0.869 SSIM">
+                  <span class="scene-thumb" aria-hidden="true"></span><span>112 / High</span>
+                </button>
+              </div>
             </div>
             <figcaption class="comparison-caption">
-              <span id="scene-status" role="status">Scene 075 &middot; Low to normal &middot; 27.96 dB / 0.868 SSIM</span>
-              <span id="reveal-hint" hidden>Drag the divider or use arrow keys to compare.</span>
+              <span id="scene-status" role="status">Scene 075 &middot; Indoor low to normal &middot; 27.96 dB / 0.868 SSIM</span>
+              <span id="reveal-hint" hidden>Drag the scan line or use arrow keys to compare.</span>
             </figcaption>
           </figure>
         </div>
@@ -117,9 +152,19 @@
             </div>
             <p>Model space globally, carry forward a short history, and decode locally. The input window ends at the frame being restored.</p>
           </div>
-          <figure class="paper-figure">
-            <img src="assets/architecture-preview.webp" width="1280" height="528" loading="lazy" fetchpriority="low" decoding="async"
-              alt="MambaSEE takes three frame-event pairs, models each with MASE, fuses their features with a quantized ConvGRU, and decodes the latest frame using a brightness prompt.">
+          <figure class="paper-figure" data-method-story>
+            <div class="method-controls" role="group" aria-label="Highlight a stage of the architecture" hidden>
+              <button type="button" data-stage="spatial" aria-pressed="false">01 / Spatial Fusion</button>
+              <button type="button" data-stage="temporal" aria-pressed="false">02 / Temporal Fusion</button>
+              <button type="button" data-stage="decode" aria-pressed="false">03 / Brightness Decoder</button>
+            </div>
+            <div class="method-diagram">
+              <img src="assets/architecture-preview.webp" width="1280" height="528" loading="lazy" fetchpriority="low" decoding="async"
+                alt="MambaSEE takes three frame-event pairs, models each with MASE, fuses their features with a quantized ConvGRU, and decodes the latest frame using a brightness prompt.">
+              <span class="method-region" data-region="spatial" aria-hidden="true"></span>
+              <span class="method-region" data-region="temporal" aria-hidden="true"></span>
+              <span class="method-region" data-region="decode" aria-hidden="true"></span>
+            </div>
             <figcaption>
               <span><strong>Figure 2.</strong> The spatial encoder, temporal fusion, and brightness-conditioned decoder.</span>
               <a href="assets/architecture.png">Full-size architecture</a>
