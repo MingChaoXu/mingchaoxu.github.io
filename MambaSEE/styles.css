@@ -111,13 +111,22 @@ h1, h2, h3 { margin: 0; text-wrap: balance; }
 }
 
 .venue {
-  padding: .13rem .55rem;
-  border: 1px solid var(--stage-rule);
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  min-height: 2.75rem;
+  padding: .3rem .55rem;
+  border: 1px solid var(--stage-muted);
   border-radius: .25rem;
-  color: var(--light);
+  background: var(--stage-ink);
+  color: var(--stage);
   font-size: .75rem;
   letter-spacing: .035em;
+  text-decoration: none;
 }
+
+.venue img { display: block; width: 4.75rem; height: auto; }
+.venue:hover { background: var(--tint); }
 
 h1 {
   margin-block: 1.2rem 1.15rem;
