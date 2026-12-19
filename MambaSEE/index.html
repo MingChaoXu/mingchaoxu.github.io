@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f8f8f4">
+    <meta name="description" content="MambaSEE combines RGB frames and events to restore underexposed, normally exposed, and overexposed images to a target brightness.">
+    <meta property="og:title" content="MambaSEE | Lightweight but Global">
+    <meta property="og:description" content="Event-guided broad-range brightness restoration with global spatial context and a short causal history.">
+    <meta property="og:image" content="https://mingchaoxu.github.io/MambaSEE/assets/teaser.jpg">
+    <meta property="og:url" content="https://mingchaoxu.github.io/MambaSEE/">
+    <meta name="citation_title" content="Lightweight but Global: Event-Guided Broad-Range Brightness Restoration">
+    <meta name="citation_pdf_url" content="https://openreview.net/pdf?id=tppSfpxbWH">
+    <link rel="canonical" href="https://mingchaoxu.github.io/MambaSEE/">
+    <link rel="stylesheet" href="styles.css">
+    <script src="site.js" defer></script>
+    <title>MambaSEE | Lightweight but Global</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="topbar wrap">
+        <a class="home-link" href="../">Mingchao Xu <span aria-hidden="true">/</span> Research</a>
+        <nav aria-label="On this page">
+          <a href="#abstract">Abstract</a>
+          <a href="#method">Method</a>
+          <a href="#results">Results</a>
+          <a href="#citation">Citation</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <div class="wrap">
+        <header class="hero">
+          <p class="project-label">
+            <span translate="no">MambaSEE</span>
+            <span class="venue">ICLR 2027</span>
+          </p>
+          <h1><span>Lightweight but Global:</span> Event-Guided Broad-Range Brightness Restoration</h1>
+          <p class="lede">Restore frames across low, normal, and high light by combining RGB appearance, event measurements, and a short causal history.</p>
+          <div class="actions">
+            <a class="button primary" href="https://openreview.net/forum?id=tppSfpxbWH">Paper on OpenReview <span aria-hidden="true">&nearr;</span></a>
+            <a class="button secondary" href="#results">View results <span aria-hidden="true">&darr;</span></a>
+          </div>
+        </header>
+
+        <figure class="paper-figure">
+          <img src="assets/teaser.jpg" width="1705" height="540" fetchpriority="high"
+            alt="A toy scene shows schematic spatial context and restoration examples for convolution, Swin, and MambaSEE's global state-space block. An adjacent chart compares average PSNR and weight storage.">
+          <figcaption>
+            <span><strong>Figure 1.</strong> Spatial context, restoration detail, and the accuracy&ndash;storage trade-off. Shaded regions are schematic, not measured receptive fields.</span>
+            <a href="assets/teaser.jpg">Full-size teaser</a>
+          </figcaption>
+        </figure>
+
+        <section id="abstract" class="paper-section split">
+          <div>
+            <p class="section-index" aria-hidden="true">01 / The Task</p>
+            <h2>Abstract</h2>
+          </div>
+          <div class="prose">
+            <p>Underexposure hides texture in noise, while overexposure clips scene detail. Event cameras record changes in brightness, giving the model complementary evidence when RGB frames are degraded.</p>
+            <p>MambaSEE separates three jobs: capture long-range spatial context within a frame&ndash;event pair, combine a bounded history of observations, and reconstruct the current frame at a supplied target brightness. Quantizing selected temporal convolutions keeps weight storage low without quantizing the spatial blocks.</p>
+            <dl class="facts">
+              <div><dt>Trainable parameters</dt><dd>0.73M</dd></div>
+              <div><dt>FP32-equivalent weights</dt><dd>0.48M</dd></div>
+              <div><dt>Causal input window</dt><dd>3 pairs</dd></div>
+            </dl>
+          </div>
+        </section>
+
+        <section id="method" class="paper-section">
+          <div class="split section-intro">
+            <div>
+              <p class="section-index" aria-hidden="true">02 / Architecture</p>
+              <h2>Method</h2>
+            </div>
+            <p>Model space globally, carry forward a short history, and decode locally. The input window ends at the frame being restored.</p>
+          </div>
+          <figure class="paper-figure">
+            <img src="assets/architecture.png" width="1705" height="703" loading="lazy"
+              alt="MambaSEE takes three frame-event pairs, models each with MASE, fuses their features with a quantized ConvGRU, and decodes the latest frame using a brightness prompt.">
+            <figcaption>
+              <span><strong>Figure 2.</strong> The spatial encoder, temporal fusion, and brightness-conditioned decoder.</span>
+              <a href="assets/architecture.png">Full-size architecture</a>
+            </figcaption>
+          </figure>
+          <ol class="method-steps">
+            <li><h3>Fuse and Model Space</h3><p>Fixed-width additive fusion and global state-space blocks capture spatial context for each frame&ndash;event pair.</p></li>
+            <li><h3>Aggregate a Causal Window</h3><p>A ConvGRU scans backward and then forward within three observed pairs. Selected convolutions use W8A8 quantization-aware training.</p></li>
+            <li><h3>Decode at Target Brightness</h3><p>A depthwise decoder restores the current RGB frame using the fused features and a supplied brightness prompt.</p></li>
+          </ol>
+        </section>
+
+        <section id="results" class="paper-section">
+          <div class="split section-intro">
+            <div>
+              <p class="section-index" aria-hidden="true">03 / Evaluation</p>
+              <h2>Results</h2>
+            </div>
+            <p>MambaSEE improves reported PSNR over SEENet in all three SEE-600K lighting conditions. On SDE, it reports an average PSNR of <strong>25.71&nbsp;dB</strong>.</p>
+          </div>
+          <div class="results-summary">
+            <table>
+              <caption>SEE-600K PSNR Gain Over SEENet</caption>
+              <thead><tr><th scope="col">Input lighting</th><th scope="col">Gain</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Low light</th><td>+2.01&nbsp;dB</td></tr>
+                <tr><th scope="row">Normal light</th><td>+5.32&nbsp;dB</td></tr>
+                <tr><th scope="row">High light</th><td>+1.39&nbsp;dB</td></tr>
+              </tbody>
+            </table>
+            <p class="protocol"><strong>Comparison protocol.</strong> These gains use published baseline scores, not a unified rerun across methods. MambaSEE takes a reference-derived target-brightness prompt in the reported evaluations.</p>
+          </div>
+          <figure class="paper-figure">
+            <img src="assets/comparison.jpg" width="1626" height="762" loading="lazy"
+              alt="A SEE-600K low-light scene shown as events, RGB input, ground truth, and restoration by MambaSEE and other methods, with enlarged regions highlighting structural detail.">
+            <figcaption>
+              <span><strong>Figure 3.</strong> Qualitative comparison on SEE-600K. Labels with &ldquo;(0.5)&rdquo; use a fixed brightness prompt of <var>p</var> = 0.5.</span>
+              <a href="assets/comparison.jpg">Full-size comparison</a>
+            </figcaption>
+          </figure>
+        </section>
+
+        <section id="citation" class="paper-section split">
+          <div>
+            <p class="section-index" aria-hidden="true">04 / Reference</p>
+            <h2>Citation</h2>
+          </div>
+          <div>
+            <p class="citation-intro">See <a href="https://openreview.net/forum?id=tppSfpxbWH">OpenReview</a> for the paper and current citation metadata.</p>
+            <div class="citation-block">
+              <div class="citation-bar">
+                <span>BibTeX</span>
+                <button type="button" id="copy-citation" hidden>Copy BibTeX</button>
+              </div>
+              <pre><code id="bibtex">@misc{mambasee,
+  title = {Lightweight but Global: Event-Guided Broad-Range Brightness Restoration},
+  year  = {2026},
+  url   = {https://openreview.net/forum?id=tppSfpxbWH}
+}</code></pre>
+            </div>
+            <p id="copy-status" role="status"></p>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>Figures 1&ndash;3 are cropped from the <a href="https://openreview.net/forum?id=tppSfpxbWH">MambaSEE paper</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).</p>
+        <a href="../">Back to Mingchao Xu&rsquo;s homepage &nearr;</a>
+      </div>
+    </footer>
+  </body>
+</html>
