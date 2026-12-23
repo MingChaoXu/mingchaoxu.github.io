@@ -465,6 +465,12 @@ button {
   text-decoration: none;
 }
 
+@media (any-hover: hover) {
+  .publication-thumbnail {
+    cursor: zoom-in;
+  }
+}
+
 .publication-thumbnail span {
   font-size: 0.875rem;
   line-height: 1;
@@ -475,6 +481,57 @@ button {
   width: 100%;
   height: clamp(96px, 11vw, 120px);
   object-fit: contain;
+}
+
+.publication-zoom {
+  position: fixed;
+  z-index: 40;
+  /* The transparent padding keeps the pointer path from the thumbnail open. */
+  padding: 8px;
+}
+
+.publication-zoom:not([hidden]),
+.publication-zoom-sheet {
+  display: flex;
+  flex-direction: column;
+}
+
+.publication-zoom-sheet {
+  min-height: 0;
+  margin: 0;
+  padding: 10px 10px 0;
+  border: 1px solid var(--line-dark);
+  border-radius: 10px;
+  background: var(--surface);
+  box-shadow: 0 8px 26px rgba(16, 43, 73, 0.16);
+}
+
+.publication-zoom img {
+  min-height: 0;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.publication-zoom figcaption {
+  flex: none;
+  margin-top: 8px;
+  padding: 8px 2px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .publication-zoom:not([hidden]) {
+    animation: publication-zoom-appear 120ms ease-out;
+  }
+
+  @keyframes publication-zoom-appear {
+    from { opacity: 0; }
+  }
 }
 
 .publication-card-body {

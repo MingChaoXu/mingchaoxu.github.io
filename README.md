@@ -14,7 +14,7 @@ The site is plain HTML, CSS, and JavaScript. It requires no package installation
 
 ## Publication figures
 
-Publication cards use a side-by-side layout on desktop and a compact figure strip on mobile. Select a thumbnail to open the full-size image.
+Publication cards use a side-by-side layout on desktop and a compact figure strip on mobile. Hover or tab to a thumbnail for a larger preview, press Escape to dismiss it, or select the thumbnail to open the full-size image.
 
 - `MambaSEE/assets/teaser-preview.webp` — MambaSEE, Figure 1. The full-size teaser is at `MambaSEE/assets/teaser.jpg`.
 - `assets/see-challenge-low-light-comparison.png` — [SEE Challenge, Figure 2](https://arxiv.org/html/2609.29347v1#S3.F2), cropped to the low-to-normal comparison.
