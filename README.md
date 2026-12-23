@@ -16,6 +16,7 @@ The site is plain HTML, CSS, and JavaScript. It requires no package installation
 
 Publication cards use a side-by-side layout on desktop and a compact figure strip on mobile. Select a thumbnail to open the full-size image.
 
+- `MambaSEE/assets/teaser-preview.webp` — MambaSEE, Figure 1. The full-size teaser is at `MambaSEE/assets/teaser.jpg`.
 - `assets/see-challenge-low-light-comparison.png` — [SEE Challenge, Figure 2](https://arxiv.org/html/2609.29347v1#S3.F2), cropped to the low-to-normal comparison.
 - `assets/event-imaging-survey-overview.svg` — [From Events to Enhancement, Figure 1](https://arxiv.org/html/2505.05488v2#S1.F1), Yunfan Lu et al., [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
