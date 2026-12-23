@@ -7,7 +7,7 @@
       name="description"
       content="Mingchao Xu is an applied AI researcher and engineer working on multimodal language models, autonomous-driving perception, and computer vision."
     />
-    <meta name="theme-color" content="#fbfbf9" />
+    <meta name="theme-color" content="#f7f8fa" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://mingchaoxu.github.io/" />
     <meta property="og:title" content="Mingchao Xu — Applied AI Researcher" />
@@ -18,68 +18,190 @@
     <meta property="og:image" content="https://mingchaoxu.github.io/assets/mingchao-xu.jpg" />
     <title>Mingchao Xu — Applied AI Researcher</title>
     <link rel="icon" href="./assets/mingchao-xu.jpg" />
-    <link rel="stylesheet" href="./styles.css?v=20261223-publication-zoom" />
-    <script src="./script.js?v=20261223-publication-zoom" defer></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css?v=20261223-light-rail" />
+    <script src="./script.js?v=20261223-light-rail" defer></script>
   </head>
   <body>
-    <a class="skip-link" href="#main-content">Skip to content</a>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
 
-    <header class="site-header">
-      <div class="header-inner">
-        <a class="site-name" href="#about">Mingchao Xu</a>
-
+    <header class="mobile-header">
+      <div class="mobile-header-bar">
+        <a class="mobile-brand" href="#about">
+          <span class="signal-dot" aria-hidden="true"></span>
+          <span>Mingchao Xu</span>
+        </a>
         <button
-          class="menu-button"
+          id="mobile-menu-toggle"
+          class="menu-toggle"
           type="button"
           aria-expanded="false"
-          aria-controls="primary-nav"
+          aria-controls="mobile-nav-drawer"
+          aria-label="Toggle navigation menu"
         >
-          <span class="sr-only">Menu</span>
-          <span></span><span></span><span></span>
+          <svg class="icon-menu" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+            <line x1="2" y1="4" x2="14" y2="4" />
+            <line x1="2" y1="8" x2="14" y2="8" />
+            <line x1="2" y1="12" x2="14" y2="12" />
+          </svg>
+          <svg class="icon-close" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+            <line x1="3.5" y1="3.5" x2="12.5" y2="12.5" />
+            <line x1="12.5" y1="3.5" x2="3.5" y2="12.5" />
+          </svg>
+          <span>Menu</span>
         </button>
+      </div>
 
-        <nav id="primary-nav" class="primary-nav" aria-label="Primary navigation">
-          <a href="#about">About</a>
-          <a href="#news">News</a>
-          <a href="#projects">Projects</a>
-          <a href="#publications">Publications</a>
-          <a href="#experience">Experience</a>
+      <div id="mobile-nav-drawer" class="mobile-drawer" hidden>
+        <nav aria-label="Mobile section navigation">
+          <ul class="mobile-nav-list">
+            <li><a class="mobile-nav-link is-active" href="#about" data-section="about" aria-current="location"><span class="nav-index">01</span><span>About</span></a></li>
+            <li><a class="mobile-nav-link" href="#news" data-section="news"><span class="nav-index">02</span><span>News</span></a></li>
+            <li><a class="mobile-nav-link" href="#projects" data-section="projects"><span class="nav-index">03</span><span>Projects</span></a></li>
+            <li><a class="mobile-nav-link" href="#publications" data-section="publications"><span class="nav-index">04</span><span>Publications</span></a></li>
+            <li><a class="mobile-nav-link" href="#experience" data-section="experience"><span class="nav-index">05</span><span>Experience</span></a></li>
+            <li><a class="mobile-nav-link" href="#contact" data-section="contact"><span class="nav-index">06</span><span>Contact</span></a></li>
+          </ul>
         </nav>
+        <div class="mobile-drawer-contacts">
+          <a class="chip-contact" href="mailto:mingchao.xu.casia@gmail.com">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="1.75" y="3.25" width="12.5" height="9.5" rx="1.5" />
+              <path d="M2.25 4.25L8 8.75l5.75-4.5" />
+            </svg>
+            <span>Email</span>
+          </a>
+          <a class="chip-contact" href="https://scholar.google.com/citations?hl=zh-CN&amp;user=CR65p5YAAAAJ" target="_blank" rel="noreferrer">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M8 2.25L1.5 6l6.5 3.75L14.5 6 8 2.25z" />
+              <path d="M4 7.7v3.3c0 1.1 1.8 2.25 4 2.25s4-1.15 4-2.25V7.7" />
+            </svg>
+            <span>Google Scholar</span>
+          </a>
+          <a class="chip-contact" href="https://github.com/MingChaoXu" target="_blank" rel="noreferrer">
+            <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+              <path d="M8 1.2a6.8 6.8 0 0 0-2.15 13.25c.34.06.46-.15.46-.33v-1.18c-1.88.41-2.28-.8-2.28-.8-.3-.78-.75-.99-.75-.99-.62-.42.05-.41.05-.41.68.05 1.04.7 1.04.7.61 1.04 1.6.74 1.99.56.06-.44.24-.74.43-.91-1.5-.17-3.08-.75-3.08-3.34 0-.74.26-1.34.7-1.82-.07-.17-.3-.86.07-1.79 0 0 .57-.18 1.87.7a6.5 6.5 0 0 1 3.4 0c1.3-.88 1.87-.7 1.87-.7.37.93.14 1.62.07 1.79.44.48.7 1.08.7 1.82 0 2.6-1.58 3.17-3.09 3.34.24.21.46.63.46 1.26v1.87c0 .18.12.4.47.33A6.8 6.8 0 0 0 8 1.2z" />
+            </svg>
+            <span>GitHub</span>
+          </a>
+        </div>
       </div>
     </header>
 
-    <main id="main-content" class="page">
-      <section id="about" class="profile-section">
-        <div class="portrait-column">
-          <img
-            class="portrait"
-            src="./assets/mingchao-xu.jpg"
-            alt="Mingchao Xu"
-            width="250"
-            height="250"
-          />
-          <div class="profile-links" aria-label="Contact links">
-            <a class="profile-link" href="mailto:mingchao.xu.casia@gmail.com" aria-label="Email Mingchao Xu">
-              <img src="./assets/icons/mail.svg" alt="" aria-hidden="true" />
+    <div class="shell">
+      <aside class="rail" aria-label="Profile and primary navigation">
+        <div class="rail-panel">
+          <div class="portrait-frame">
+            <img
+              class="portrait-img"
+              src="./assets/mingchao-xu.jpg"
+              alt="Portrait of Mingchao Xu"
+              width="230"
+              height="184"
+              fetchpriority="high"
+              decoding="async"
+            />
+          </div>
+
+          <div class="rail-identity">
+            <div class="rail-name">Mingchao Xu</div>
+            <div class="rail-location">
+              <span class="signal-dot" aria-hidden="true"></span>
+              <span>China Telecom · Suzhou</span>
+            </div>
+          </div>
+
+          <div class="rail-contacts" aria-label="Direct contact links">
+            <a class="rail-contact-link" href="mailto:mingchao.xu.casia@gmail.com" aria-label="Email Mingchao Xu">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="1.75" y="3.25" width="12.5" height="9.5" rx="1.5" />
+                <path d="M2.25 4.25L8 8.75l5.75-4.5" />
+              </svg>
               <span>Email</span>
+              <span class="rail-contact-ext" aria-hidden="true">@</span>
             </a>
-            <a class="profile-link" href="https://scholar.google.com/citations?hl=zh-CN&amp;user=CR65p5YAAAAJ" target="_blank" rel="noreferrer" aria-label="Google Scholar profile">
-              <img src="./assets/icons/google-scholar.svg" alt="" aria-hidden="true" />
+            <a class="rail-contact-link" href="https://scholar.google.com/citations?hl=zh-CN&amp;user=CR65p5YAAAAJ" target="_blank" rel="noreferrer" aria-label="Google Scholar profile">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M8 2.25L1.5 6l6.5 3.75L14.5 6 8 2.25z" />
+                <path d="M4 7.7v3.3c0 1.1 1.8 2.25 4 2.25s4-1.15 4-2.25V7.7" />
+              </svg>
               <span>Google Scholar</span>
+              <span class="rail-contact-ext" aria-hidden="true">↗</span>
             </a>
-            <a class="profile-link" href="https://github.com/MingChaoXu" target="_blank" rel="noreferrer" aria-label="GitHub profile">
-              <img src="./assets/icons/github.svg" alt="" aria-hidden="true" />
+            <a class="rail-contact-link" href="https://github.com/MingChaoXu" target="_blank" rel="noreferrer" aria-label="GitHub profile">
+              <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                <path d="M8 1.2a6.8 6.8 0 0 0-2.15 13.25c.34.06.46-.15.46-.33v-1.18c-1.88.41-2.28-.8-2.28-.8-.3-.78-.75-.99-.75-.99-.62-.42.05-.41.05-.41.68.05 1.04.7 1.04.7.61 1.04 1.6.74 1.99.56.06-.44.24-.74.43-.91-1.5-.17-3.08-.75-3.08-3.34 0-.74.26-1.34.7-1.82-.07-.17-.3-.86.07-1.79 0 0 .57-.18 1.87.7a6.5 6.5 0 0 1 3.4 0c1.3-.88 1.87-.7 1.87-.7.37.93.14 1.62.07 1.79.44.48.7 1.08.7 1.82 0 2.6-1.58 3.17-3.09 3.34.24.21.46.63.46 1.26v1.87c0 .18.12.4.47.33A6.8 6.8 0 0 0 8 1.2z" />
+              </svg>
               <span>GitHub</span>
+              <span class="rail-contact-ext" aria-hidden="true">↗</span>
             </a>
           </div>
+
+          <nav aria-label="Primary section navigation">
+            <ul class="rail-nav-list">
+              <li><a class="rail-nav-link is-active" href="#about" data-section="about" aria-current="location"><span class="nav-index">01</span><span>About</span></a></li>
+              <li><a class="rail-nav-link" href="#news" data-section="news"><span class="nav-index">02</span><span>News</span></a></li>
+              <li><a class="rail-nav-link" href="#projects" data-section="projects"><span class="nav-index">03</span><span>Projects</span></a></li>
+              <li><a class="rail-nav-link" href="#publications" data-section="publications"><span class="nav-index">04</span><span>Publications</span></a></li>
+              <li><a class="rail-nav-link" href="#experience" data-section="experience"><span class="nav-index">05</span><span>Experience</span></a></li>
+              <li><a class="rail-nav-link" href="#contact" data-section="contact"><span class="nav-index">06</span><span>Contact</span></a></li>
+            </ul>
+          </nav>
         </div>
+      </aside>
 
-        <div class="profile-content">
-          <p class="affiliation">China Telecom · Suzhou, China</p>
-          <h1>Mingchao Xu</h1>
-          <p class="title-line">Applied AI Researcher &amp; Engineer</p>
+      <main id="main-content" class="dossier">
+        <section id="about" class="section hero" aria-labelledby="hero-heading">
+          <div class="mobile-profile-strip">
+            <img
+              class="mobile-avatar"
+              src="./assets/mingchao-xu.jpg"
+              alt="Portrait of Mingchao Xu"
+              width="76"
+              height="76"
+              decoding="async"
+            />
+            <div class="mobile-profile-meta">
+              <div class="mobile-profile-affil">China Telecom · Suzhou, China</div>
+              <div class="mobile-profile-links">
+                <a class="chip-contact" href="mailto:mingchao.xu.casia@gmail.com">
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="1.75" y="3.25" width="12.5" height="9.5" rx="1.5" />
+                    <path d="M2.25 4.25L8 8.75l5.75-4.5" />
+                  </svg>
+                  <span>Email</span>
+                </a>
+                <a class="chip-contact" href="https://scholar.google.com/citations?hl=zh-CN&amp;user=CR65p5YAAAAJ" target="_blank" rel="noreferrer">
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M8 2.25L1.5 6l6.5 3.75L14.5 6 8 2.25z" />
+                    <path d="M4 7.7v3.3c0 1.1 1.8 2.25 4 2.25s4-1.15 4-2.25V7.7" />
+                  </svg>
+                  <span>Scholar</span>
+                </a>
+                <a class="chip-contact" href="https://github.com/MingChaoXu" target="_blank" rel="noreferrer">
+                  <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                    <path d="M8 1.2a6.8 6.8 0 0 0-2.15 13.25c.34.06.46-.15.46-.33v-1.18c-1.88.41-2.28-.8-2.28-.8-.3-.78-.75-.99-.75-.99-.62-.42.05-.41.05-.41.68.05 1.04.7 1.04.7.61 1.04 1.6.74 1.99.56.06-.44.24-.74.43-.91-1.5-.17-3.08-.75-3.08-3.34 0-.74.26-1.34.7-1.82-.07-.17-.3-.86.07-1.79 0 0 .57-.18 1.87.7a6.5 6.5 0 0 1 3.4 0c1.3-.88 1.87-.7 1.87-.7.37.93.14 1.62.07 1.79.44.48.7 1.08.7 1.82 0 2.6-1.58 3.17-3.09 3.34.24.21.46.63.46 1.26v1.87c0 .18.12.4.47.33A6.8 6.8 0 0 0 8 1.2z" />
+                  </svg>
+                  <span>GitHub</span>
+                </a>
+              </div>
+            </div>
+          </div>
 
-          <div class="bio">
+          <div class="hero-eyebrow">
+            <span class="hero-eyebrow-code">01 //</span>
+            <span>China Telecom · Suzhou, China</span>
+          </div>
+
+          <h1 id="hero-heading" class="hero-name">Mingchao Xu</h1>
+          <p class="hero-subtitle">Applied AI Researcher &amp; Engineer</p>
+
+          <div class="hero-bio">
             <p>
               I am an applied AI researcher and engineer at China Telecom in Suzhou. My work focuses on multimodal large language models and computer vision, with an emphasis on developing reliable systems for real-world applications.
             </p>
@@ -88,360 +210,552 @@
             </p>
           </div>
 
-          <div class="research-interests">
-            <strong>Research interests:</strong>
-            <span>Multimodal LLMs</span>
-            <span>Computer Vision</span>
-            <span>Autonomous Driving</span>
-            <span>2D / 3D Perception</span>
+          <div class="interests-block" aria-label="Research interests">
+            <span class="interests-label">Focus</span>
+            <span class="interest-chip">Multimodal LLMs</span>
+            <span class="interest-chip">Computer Vision</span>
+            <span class="interest-chip">Autonomous Driving</span>
+            <span class="interest-chip">2D / 3D Perception</span>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <section id="news" class="content-section">
-        <header class="section-header">
-          <h2>News</h2>
-        </header>
-        <div class="news-list">
-          <article class="news-item">
-            <time datetime="2026-12">2026.12</time>
-            <p>🎉🎉 One paper accepted at <strong><a href="#publication-mambasee">ICLR 2027</a></strong>.</p>
-          </article>
-          <article class="news-item">
-            <time datetime="2026-08">2026.08</time>
-            <p>🎉🎉 Two papers accepted at <strong><a href="#publications">ECCVW 2026</a></strong>.</p>
-          </article>
-          <article class="news-item">
-            <time datetime="2026-04">2026.04</time>
-            <p>🎉🎉 Our workshop “<a href="https://eventbasemultimodalvision.github.io/" target="_blank" rel="noreferrer">Event-Based Multimodal Vision</a>” has been accepted by <strong>ECCV 2026</strong>. Stay tuned!</p>
-          </article>
-          <article class="news-item">
-            <time datetime="2025-05">2025.05</time>
-            <p>Joined China Telecom Suzhou, focusing on enterprise AI R&amp;D, private deployment, and technical solution design.</p>
-          </article>
-          <article class="news-item">
-            <time datetime="2025">2025</time>
-            <p>Deployed a Qwen3-based police-call classification and quality-inspection system covering 1,145 subclasses.</p>
-          </article>
-          <article class="news-item">
-            <time datetime="2024">2024</time>
-            <p>Completed production work on end-to-end perception, AEB, and failsafe systems at Momenta.</p>
-          </article>
-          <article class="news-item">
-            <time datetime="2020">2020</time>
-            <p>SRR-GAN was presented as an <strong class="news-accent">oral</strong> paper at <strong>ICFHR 2020</strong>.</p>
-          </article>
-        </div>
-      </section>
+        <section id="news" class="section" aria-labelledby="news-heading">
+          <div class="section-header">
+            <span class="section-index" aria-hidden="true">02</span>
+            <h2 id="news-heading" class="section-title">News</h2>
+            <span class="section-rule" aria-hidden="true"></span>
+          </div>
 
-      <section id="projects" class="content-section">
-        <header class="section-header">
-          <h2>Selected Projects</h2>
-          <p>Research-driven systems deployed in public services, autonomous driving, and map intelligence.</p>
-        </header>
+          <ol class="telemetry-feed">
+            <li class="telemetry-item">
+              <time class="telemetry-date" datetime="2026-12">2026.12</time>
+              <span class="telemetry-marker" aria-hidden="true"><span class="signal-dot signal-dot--highlight"></span></span>
+              <p class="telemetry-text">One paper accepted at <a href="#publication-mambasee"><strong>ICLR 2027</strong></a>.</p>
+            </li>
+            <li class="telemetry-item">
+              <time class="telemetry-date" datetime="2026-08">2026.08</time>
+              <span class="telemetry-marker" aria-hidden="true"><span class="signal-dot signal-dot--highlight"></span></span>
+              <p class="telemetry-text">Two papers accepted at <a href="#publications"><strong>ECCVW 2026</strong></a>.</p>
+            </li>
+            <li class="telemetry-item">
+              <time class="telemetry-date" datetime="2026-04">2026.04</time>
+              <span class="telemetry-marker" aria-hidden="true"><span class="signal-dot signal-dot--highlight"></span></span>
+              <p class="telemetry-text">Our workshop “<a href="https://eventbasemultimodalvision.github.io/" target="_blank" rel="noreferrer">Event-Based Multimodal Vision</a>” has been accepted by <strong>ECCV 2026</strong>. Stay tuned!</p>
+            </li>
+            <li class="telemetry-item">
+              <time class="telemetry-date" datetime="2025-05">2025.05</time>
+              <span class="telemetry-marker" aria-hidden="true"><span class="signal-dot"></span></span>
+              <p class="telemetry-text">Joined China Telecom Suzhou, focusing on enterprise AI R&amp;D, private deployment, and technical solution design.</p>
+            </li>
+            <li class="telemetry-item">
+              <time class="telemetry-date" datetime="2025">2025</time>
+              <span class="telemetry-marker" aria-hidden="true"><span class="signal-dot"></span></span>
+              <p class="telemetry-text">Deployed a Qwen3-based police-call classification and quality-inspection system covering 1,145 subclasses.</p>
+            </li>
+            <li class="telemetry-item">
+              <time class="telemetry-date" datetime="2024">2024</time>
+              <span class="telemetry-marker" aria-hidden="true"><span class="signal-dot"></span></span>
+              <p class="telemetry-text">Completed production work on end-to-end perception, AEB, and failsafe systems at Momenta.</p>
+            </li>
+            <li class="telemetry-item">
+              <time class="telemetry-date" datetime="2020">2020</time>
+              <span class="telemetry-marker" aria-hidden="true"><span class="signal-dot signal-dot--highlight"></span></span>
+              <p class="telemetry-text">SRR-GAN was presented as an <strong class="telemetry-highlight">oral</strong> paper at <strong>ICFHR 2020</strong>.</p>
+            </li>
+          </ol>
+        </section>
 
-        <div class="project-list">
-          <article class="project-item">
-            <div class="project-meta">
-              <time>2025</time>
-              <span>China Telecom</span>
-            </div>
-            <div class="project-body">
-              <h3>Police-call classification and quality inspection with LLMs</h3>
-              <p>
-                Fine-tuned and deployed Qwen3 7B/14B/32B models for a four-level taxonomy with 1,145 subclasses. Designed long-tail sampling, instruction templates, evaluation, and private-platform serving.
-              </p>
-              <ul class="result-list">
-                <li><strong>97%+</strong> overall accuracy</li>
-                <li><strong>99.9%+</strong> accuracy on critical classes</li>
-                <li><strong>&lt;0.5 s</strong> inference per case</li>
+        <section id="projects" class="section" aria-labelledby="projects-heading">
+          <div class="section-header">
+            <span class="section-index" aria-hidden="true">03</span>
+            <h2 id="projects-heading" class="section-title">Selected Projects</h2>
+            <span class="section-rule" aria-hidden="true"></span>
+          </div>
+          <p class="section-subtitle">Research-driven systems deployed in public services, autonomous driving, and map intelligence.</p>
+
+          <div class="projects-grid">
+            <article class="project-card">
+              <div class="project-spec-bar">
+                <time class="project-year">2025</time>
+                <span class="project-org">China Telecom</span>
+              </div>
+              <div class="project-body">
+                <h3 class="project-title">Police-call classification and quality inspection with LLMs</h3>
+                <p class="project-desc">Fine-tuned and deployed Qwen3 7B/14B/32B models for a four-level taxonomy with 1,145 subclasses. Designed long-tail sampling, instruction templates, evaluation, and private-platform serving.</p>
+              </div>
+              <ul class="project-metrics" aria-label="Verified outcomes">
+                <li class="metric-row"><span><span class="metric-val">97%+</span> overall accuracy</span></li>
+                <li class="metric-row"><span><span class="metric-val">99.9%+</span> accuracy on critical classes</span></li>
+                <li class="metric-row"><span><span class="metric-val">&lt;0.5 s</span> inference per case</span></li>
               </ul>
-            </div>
-          </article>
+            </article>
 
-          <article class="project-item">
-            <div class="project-meta">
-              <time>2024–2025</time>
-              <span>Momenta</span>
-            </div>
-            <div class="project-body">
-              <h3>End-to-end perception for cruise and AEB</h3>
-              <p>
-                Migrated a two-stage DD3D system to a one-stage EBM architecture. Combined Transformer, BEV and perspective-view features with radar and egomotion for robust detection.
-              </p>
-              <ul class="result-list">
-                <li><strong>67.3 → 68.8</strong> CPD</li>
-                <li><strong>92.1%</strong> AEB success rate</li>
+            <article class="project-card">
+              <div class="project-spec-bar">
+                <time class="project-year">2024–2025</time>
+                <span class="project-org">Momenta</span>
+              </div>
+              <div class="project-body">
+                <h3 class="project-title">End-to-end perception for cruise and AEB</h3>
+                <p class="project-desc">Migrated a two-stage DD3D system to a one-stage EBM architecture. Combined Transformer, BEV and perspective-view features with radar and egomotion for robust detection.</p>
+              </div>
+              <ul class="project-metrics" aria-label="Verified outcomes">
+                <li class="metric-row"><span><span class="metric-val">67.3 → 68.8</span> CPD</span></li>
+                <li class="metric-row"><span><span class="metric-val">92.1%</span> AEB success rate</span></li>
               </ul>
-            </div>
-          </article>
+            </article>
 
-          <article class="project-item">
-            <div class="project-meta">
-              <time>2024</time>
-              <span>Momenta</span>
-            </div>
-            <div class="project-body">
-              <h3>Failsafe perception under extreme conditions</h3>
-              <p>
-                Improved visual risk detection under glare and occlusion. Fused local visual patches with planning trajectories, LiDAR, and radar to refine alarm triggering and degradation strategies.
-              </p>
-              <ul class="result-list">
-                <li><strong>77.7% → 82.7%</strong> recall @ precision ≥ 0.9</li>
-                <li><strong>51 → 6,000+</strong> CPI</li>
-                <li><strong>1 / 14,000 km</strong> false-alarm frequency</li>
+            <article class="project-card">
+              <div class="project-spec-bar">
+                <time class="project-year">2024</time>
+                <span class="project-org">Momenta</span>
+              </div>
+              <div class="project-body">
+                <h3 class="project-title">Failsafe perception under extreme conditions</h3>
+                <p class="project-desc">Improved visual risk detection under glare and occlusion. Fused local visual patches with planning trajectories, LiDAR, and radar to refine alarm triggering and degradation strategies.</p>
+              </div>
+              <ul class="project-metrics" aria-label="Verified outcomes">
+                <li class="metric-row"><span><span class="metric-val">77.7% → 82.7%</span> recall @ precision ≥ 0.9</span></li>
+                <li class="metric-row"><span><span class="metric-val">51 → 6,000+</span> CPI</span></li>
+                <li class="metric-row"><span><span class="metric-val">1 / 14,000 km</span> false-alarm frequency</span></li>
               </ul>
-            </div>
-          </article>
+            </article>
 
-          <article class="project-item">
-            <div class="project-meta">
-              <time>2021–2023</time>
-              <span>Alibaba Amap</span>
-            </div>
-            <div class="project-body">
-              <h3>Lane and road-object change discovery</h3>
-              <p>
-                Developed change-detection systems using multi-frame image features, HD-map geometry, localization, matching, and temporal fusion for automated map updates.
-              </p>
-              <ul class="result-list">
-                <li><strong>92%</strong> recall at 2.5% FPR for lane changes</li>
+            <article class="project-card">
+              <div class="project-spec-bar">
+                <time class="project-year">2021–2023</time>
+                <span class="project-org">Alibaba Amap</span>
+              </div>
+              <div class="project-body">
+                <h3 class="project-title">Lane and road-object change discovery</h3>
+                <p class="project-desc">Developed change-detection systems using multi-frame image features, HD-map geometry, localization, matching, and temporal fusion for automated map updates.</p>
+              </div>
+              <ul class="project-metrics" aria-label="Verified outcomes">
+                <li class="metric-row"><span><span class="metric-val">92%</span> recall at <span class="metric-val">2.5% FPR</span> for lane changes</span></li>
               </ul>
-            </div>
-          </article>
+            </article>
 
-          <article class="project-item">
-            <div class="project-meta">
-              <time>2019–2020</time>
-              <span>SenseTime</span>
-            </div>
-            <div class="project-body">
-              <h3>Industrial anomaly detection for high-speed rail inspection</h3>
-              <p>
-                Developed and optimized the target-detection module for a high-speed-rail defect-inspection system. Designed task-augmentation methods for difficult insulator and dropper cases, and contributed models for barcode localization and industrial component quality inspection.
-              </p>
-              <ul class="result-list">
-                <li><strong>14.9% → 1.0%</strong> FPR @ recall 0.99 for insulator defects</li>
-                <li><strong>14.7% → 0.03%</strong> FPR @ recall 0.99 for dropper defects</li>
-                <li><strong>~90%</strong> reduction in manual inspection workload</li>
+            <article class="project-card">
+              <div class="project-spec-bar">
+                <time class="project-year">2019–2020</time>
+                <span class="project-org">SenseTime</span>
+              </div>
+              <div class="project-body">
+                <h3 class="project-title">Industrial anomaly detection for high-speed rail inspection</h3>
+                <p class="project-desc">Developed and optimized the target-detection module for a high-speed-rail defect-inspection system. Designed task-augmentation methods for difficult insulator and dropper cases, and contributed models for barcode localization and industrial component quality inspection.</p>
+              </div>
+              <ul class="project-metrics" aria-label="Verified outcomes">
+                <li class="metric-row"><span><span class="metric-val">14.9% → 1.0%</span> FPR @ recall 0.99 for insulator defects</span></li>
+                <li class="metric-row"><span><span class="metric-val">14.7% → 0.03%</span> FPR @ recall 0.99 for dropper defects</span></li>
+                <li class="metric-row"><span><span class="metric-val">~90%</span> reduction in manual inspection workload</span></li>
               </ul>
-            </div>
-          </article>
+            </article>
 
-          <article class="project-item">
-            <div class="project-meta">
-              <time>2018–2019</time>
-              <span>SenseTime</span>
-            </div>
-            <div class="project-body">
-              <h3>Face anti-spoofing for production recognition systems</h3>
-              <p>
-                Designed monocular and binocular liveness-detection models for commercial face-recognition systems. Built a reusable model zoo, standardized training pipeline, and visualization tools, while independently leading deployment projects for major device manufacturers.
-              </p>
-              <ul class="result-list">
-                <li><strong>0.0001%</strong> FPR for the binocular anti-spoofing model</li>
-                <li><strong>OPPO · vivo · Huawei · Xiaomi</strong> production projects led</li>
+            <article class="project-card">
+              <div class="project-spec-bar">
+                <time class="project-year">2018–2019</time>
+                <span class="project-org">SenseTime</span>
+              </div>
+              <div class="project-body">
+                <h3 class="project-title">Face anti-spoofing for production recognition systems</h3>
+                <p class="project-desc">Designed monocular and binocular liveness-detection models for commercial face-recognition systems. Built a reusable model zoo, standardized training pipeline, and visualization tools, while independently leading deployment projects for major device manufacturers.</p>
+              </div>
+              <ul class="project-metrics" aria-label="Verified outcomes">
+                <li class="metric-row"><span><span class="metric-val">0.0001%</span> FPR for the binocular anti-spoofing model</span></li>
+                <li class="metric-row"><span><span class="metric-val">OPPO · vivo · Huawei · Xiaomi</span> production projects led</span></li>
               </ul>
+            </article>
+          </div>
+        </section>
+
+        <section id="publications" class="section" aria-labelledby="publications-heading">
+          <div class="section-header">
+            <span class="section-index" aria-hidden="true">04</span>
+            <h2 id="publications-heading" class="section-title">Publications</h2>
+            <span class="section-rule" aria-hidden="true"></span>
+          </div>
+
+          <div class="publications-list">
+            <article id="publication-mambasee" class="pub-card">
+              <figure class="pub-figure-col">
+                <a
+                  class="pub-figure-trigger"
+                  href="MambaSEE/assets/teaser.jpg"
+                  target="_blank"
+                  rel="noreferrer"
+                  data-preview-label="FIG 01 · ICLR 2027"
+                  aria-label="View the full-size MambaSEE teaser (opens in a new tab)"
+                >
+                  <img
+                    src="MambaSEE/assets/teaser-preview.webp"
+                    alt="MambaSEE teaser comparing restoration detail and the trade-off between accuracy and weight storage"
+                    width="1280"
+                    height="405"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </a>
+                <figcaption class="pub-plate-caption">
+                  <span class="tabular">FIG 01</span>
+                  <span class="pub-plate-hint" aria-hidden="true">
+                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="7" cy="7" r="4.5" />
+                      <line x1="10.5" y1="10.5" x2="14" y2="14" />
+                      <line x1="5" y1="7" x2="9" y2="7" />
+                      <line x1="7" y1="5" x2="7" y2="9" />
+                    </svg>
+                    <span>Inspect</span>
+                  </span>
+                </figcaption>
+              </figure>
+
+              <div class="pub-meta">
+                <div class="pub-top-row">
+                  <span class="venue-badge venue-badge--highlight">ICLR 2027</span>
+                </div>
+                <h3 class="pub-title">MambaSEE: Event-Guided Broad-Range Brightness Restoration</h3>
+                <p class="pub-authors"><strong class="author-self">Mingchao Xu</strong>, Yunfan Lu</p>
+                <p class="pub-summary">Combines RGB frames and event data to restore images to a target exposure across low, normal, and high light.</p>
+                <div class="pub-links">
+                  <a class="pub-link" href="https://arxiv.org/pdf/2612.32010" target="_blank" rel="noreferrer" aria-label="arXiv: MambaSEE">
+                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M4 1.75h5.25L12.75 5.25v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-11.5a1 1 0 0 1 1-1z" />
+                      <path d="M9.25 1.75v3.5h3.5" />
+                      <line x1="5.5" y1="8.25" x2="10.5" y2="8.25" />
+                      <line x1="5.5" y1="10.75" x2="9.25" y2="10.75" />
+                    </svg>
+                    <span>arXiv</span>
+                  </a>
+                  <a class="pub-link" href="MambaSEE/index.html" aria-label="Project Page: MambaSEE">
+                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="8" cy="8" r="6" />
+                      <line x1="2" y1="8" x2="14" y2="8" />
+                      <path d="M8 2a9 9 0 0 1 2.5 6A9 9 0 0 1 8 14a9 9 0 0 1-2.5-6A9 9 0 0 1 8 2z" />
+                    </svg>
+                    <span>Project Page</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <article class="pub-card">
+              <figure class="pub-figure-col">
+                <a
+                  class="pub-figure-trigger"
+                  href="assets/see-challenge-low-light-comparison.png"
+                  target="_blank"
+                  rel="noreferrer"
+                  data-preview-label="FIG 02 · ECCV W 2026"
+                  aria-label="View the full-size SEE Challenge comparison (opens in a new tab)"
+                >
+                  <img
+                    src="assets/see-challenge-low-light-comparison.png"
+                    alt="SEE Challenge low-to-normal comparison: events, underexposed input, reference, and restored outputs"
+                    width="806"
+                    height="504"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </a>
+                <figcaption class="pub-plate-caption">
+                  <span class="tabular">FIG 02</span>
+                  <span class="pub-plate-hint" aria-hidden="true">
+                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="7" cy="7" r="4.5" />
+                      <line x1="10.5" y1="10.5" x2="14" y2="14" />
+                      <line x1="5" y1="7" x2="9" y2="7" />
+                      <line x1="7" y1="5" x2="7" y2="9" />
+                    </svg>
+                    <span>Inspect</span>
+                  </span>
+                </figcaption>
+              </figure>
+
+              <div class="pub-meta">
+                <div class="pub-top-row">
+                  <span class="venue-badge venue-badge--accent">ECCV W 2026</span>
+                  <span class="pub-venue-detail">ECCVW 2026 · Challenge Report</span>
+                </div>
+                <h3 class="pub-title">SEE Challenge: Event-Guided Brightness Adjustment under Broad Lighting &mdash; Methods and Results</h3>
+                <p class="pub-authors">
+                  Yunfan Lu, <strong class="author-self">Mingchao Xu</strong>, Hanyu Zhou, Shaoyu Liu, Haoyue Liu, Peiqi Duan, Shihan Peng,
+                  Yinqiang Zheng, Boxin Shi, Kuk-Jin Yoon, Gim Hee Lee, Hui Xiong, Davide Scaramuzza
+                </p>
+                <p class="pub-summary">Compares how challenge submissions use event data to restore RGB images under low light, overexposure, and mixed lighting.</p>
+                <div class="pub-links">
+                  <a class="pub-link" href="https://arxiv.org/abs/2609.29347" target="_blank" rel="noreferrer" aria-label="arXiv: SEE Challenge">
+                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M4 1.75h5.25L12.75 5.25v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-11.5a1 1 0 0 1 1-1z" />
+                      <path d="M9.25 1.75v3.5h3.5" />
+                      <line x1="5.5" y1="8.25" x2="10.5" y2="8.25" />
+                      <line x1="5.5" y1="10.75" x2="9.25" y2="10.75" />
+                    </svg>
+                    <span>arXiv</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <article class="pub-card">
+              <figure class="pub-figure-col">
+                <a
+                  class="pub-figure-trigger"
+                  href="assets/event-imaging-survey-overview.svg"
+                  target="_blank"
+                  rel="noreferrer"
+                  data-preview-label="FIG 03 · ECCV W 2026"
+                  aria-label="View the full-size event imaging survey overview (opens in a new tab)"
+                >
+                  <img
+                    src="assets/event-imaging-survey-overview.svg"
+                    alt="Survey overview connecting imaging models and sensors to image and video enhancement and advanced event-based imaging tasks"
+                    width="692"
+                    height="240"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </a>
+                <figcaption class="pub-plate-caption">
+                  <span class="tabular">FIG 03</span>
+                  <span class="pub-plate-hint" aria-hidden="true">
+                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="7" cy="7" r="4.5" />
+                      <line x1="10.5" y1="10.5" x2="14" y2="14" />
+                      <line x1="5" y1="7" x2="9" y2="7" />
+                      <line x1="7" y1="5" x2="7" y2="9" />
+                    </svg>
+                    <span>Inspect</span>
+                  </span>
+                </figcaption>
+              </figure>
+
+              <div class="pub-meta">
+                <div class="pub-top-row">
+                  <span class="venue-badge venue-badge--accent">ECCV W 2026</span>
+                  <span class="pub-venue-detail">ECCVW 2026 · Survey</span>
+                </div>
+                <h3 class="pub-title">From Events to Enhancement: A Survey on Event-Based Imaging Technologies</h3>
+                <p class="pub-authors">
+                  Yunfan Lu, Xiaogang Xu, Pengteng Li, Yusheng Wang, Yi Cui, Huizai Yao, <strong class="author-self">Mingchao Xu</strong>, Hui Xiong
+                </p>
+                <p class="pub-summary">Surveys event-based image and video enhancement, from sensor fundamentals to emerging applications and open problems.</p>
+                <div class="pub-links">
+                  <a class="pub-link" href="https://arxiv.org/abs/2505.05488" target="_blank" rel="noreferrer" aria-label="arXiv: From Events to Enhancement">
+                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M4 1.75h5.25L12.75 5.25v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-11.5a1 1 0 0 1 1-1z" />
+                      <path d="M9.25 1.75v3.5h3.5" />
+                      <line x1="5.5" y1="8.25" x2="10.5" y2="8.25" />
+                      <line x1="5.5" y1="10.75" x2="9.25" y2="10.75" />
+                    </svg>
+                    <span>arXiv</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <article class="pub-card">
+              <figure class="pub-figure-col">
+                <a
+                  class="pub-figure-trigger"
+                  href="assets/srr-gan-domain-adaptation.png"
+                  target="_blank"
+                  rel="noreferrer"
+                  data-preview-label="FIG 04 · ICFHR 2020 | ORAL"
+                  aria-label="View the full-size SRR-GAN training diagram (opens in a new tab)"
+                >
+                  <img
+                    src="assets/srr-gan-domain-adaptation.png"
+                    alt="SRR-GAN domain-adversarial training diagram with a recognizer and domain discriminator"
+                    width="624"
+                    height="386"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </a>
+                <figcaption class="pub-plate-caption">
+                  <span class="tabular">FIG 04</span>
+                  <span class="pub-plate-hint" aria-hidden="true">
+                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="7" cy="7" r="4.5" />
+                      <line x1="10.5" y1="10.5" x2="14" y2="14" />
+                      <line x1="5" y1="7" x2="9" y2="7" />
+                      <line x1="7" y1="5" x2="7" y2="9" />
+                    </svg>
+                    <span>Inspect</span>
+                  </span>
+                </figcaption>
+              </figure>
+
+              <div class="pub-meta">
+                <div class="pub-top-row">
+                  <span class="venue-badge venue-badge--highlight">ICFHR 2020 | Oral</span>
+                  <span class="pub-venue-detail">ICFHR 2020 · Oral Presentation · pp. 1–6</span>
+                </div>
+                <h3 class="pub-title">SRR-GAN: Super-Resolution based Recognition with GAN for Low-Resolved Text Images</h3>
+                <p class="pub-authors">
+                  <a class="author-self" href="https://scholar.google.com/citations?hl=zh-CN&amp;user=CR65p5YAAAAJ" target="_blank" rel="noreferrer">Ming-Chao Xu</a>, Fei Yin, Cheng-Lin Liu
+                </p>
+                <p class="pub-keywords"><span class="pub-keywords-label">Keywords:</span> Text Image Super-Resolution, Text Recognition, Generative Adversarial Learning</p>
+                <div class="pub-links" aria-label="Publication resources">
+                  <a class="pub-link" href="https://doi.org/10.1109/ICFHR2020.2020.00012" target="_blank" rel="noreferrer">
+                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M2.5 3.25A1.5 1.5 0 0 1 4 1.75h8.5a1 1 0 0 1 1 1v10.5a1 1 0 0 1-1 1H4a1.5 1.5 0 0 1-1.5-1.5v-9.5z" />
+                      <path d="M5.25 1.75v12.5" />
+                      <line x1="7.5" y1="5.5" x2="11" y2="5.5" />
+                      <line x1="7.5" y1="8.25" x2="11" y2="8.25" />
+                    </svg>
+                    <span>IEEE Xplore</span>
+                  </a>
+                  <a class="pub-link" href="https://dblp.org/rec/conf/icfhr/XuYL20" target="_blank" rel="noreferrer">
+                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="2.25" y="2.25" width="11.5" height="3.25" rx="1" />
+                      <rect x="2.25" y="6.75" width="11.5" height="3.25" rx="1" />
+                      <rect x="2.25" y="11.25" width="11.5" height="2.75" rx="1" />
+                    </svg>
+                    <span>DBLP</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="experience" class="section" aria-labelledby="experience-heading">
+          <div class="section-header">
+            <span class="section-index" aria-hidden="true">05</span>
+            <h2 id="experience-heading" class="section-title">Experience &amp; Education</h2>
+            <span class="section-rule" aria-hidden="true"></span>
+          </div>
+
+          <div class="career-grid">
+            <div class="career-panel">
+              <div class="career-panel-head">
+                <span>Experience</span>
+                <span class="career-panel-count tabular">05 ROLES</span>
+              </div>
+              <ol class="timeline-list" aria-label="Work experience">
+                <li class="timeline-item timeline-item--current">
+                  <span class="timeline-dot" aria-hidden="true"></span>
+                  <time class="timeline-period">2025.05 — Present</time>
+                  <div class="timeline-org">China Telecom, Suzhou</div>
+                  <div class="timeline-role">AI R&amp;D and Solution Engineering</div>
+                </li>
+                <li class="timeline-item">
+                  <span class="timeline-dot" aria-hidden="true"></span>
+                  <time class="timeline-period">2024.04 — 2025.05</time>
+                  <div class="timeline-org">Momenta</div>
+                  <div class="timeline-role">Algorithm Researcher, DDOD Perception</div>
+                </li>
+                <li class="timeline-item">
+                  <span class="timeline-dot" aria-hidden="true"></span>
+                  <time class="timeline-period">2023.02 — 2024.03</time>
+                  <div class="timeline-org">HoloMatic</div>
+                  <div class="timeline-role">Algorithm Researcher, Perception</div>
+                </li>
+                <li class="timeline-item">
+                  <span class="timeline-dot" aria-hidden="true"></span>
+                  <time class="timeline-period">2021.03 — 2023.02</time>
+                  <div class="timeline-org">Alibaba · Amap</div>
+                  <div class="timeline-role">Algorithm Researcher, Vision R&amp;D Center</div>
+                </li>
+                <li class="timeline-item">
+                  <span class="timeline-dot" aria-hidden="true"></span>
+                  <time class="timeline-period">2018 — 2020</time>
+                  <div class="timeline-org">SenseTime</div>
+                  <div class="timeline-role">Research Intern, Face Anti-Spoofing &amp; Industrial Vision</div>
+                </li>
+              </ol>
             </div>
-          </article>
-        </div>
-      </section>
 
-      <section id="publications" class="content-section">
-        <header class="section-header">
-          <h2>Publications</h2>
-        </header>
-
-        <article id="publication-mambasee" class="publication-card">
-          <figure class="publication-preview">
-            <div class="publication-badge" aria-hidden="true">ICLR 2027</div>
-            <a class="publication-thumbnail" href="MambaSEE/assets/teaser.jpg" target="_blank" rel="noreferrer" aria-label="View the full-size MambaSEE teaser (opens in a new tab)">
-              <img
-                class="publication-figure"
-                src="MambaSEE/assets/teaser-preview.webp"
-                alt="MambaSEE teaser comparing restoration detail and the trade-off between accuracy and weight storage"
-                width="1280"
-                height="405"
-                loading="lazy"
-                decoding="async"
-              >
-              <span aria-hidden="true">&#8599;</span>
-            </a>
-          </figure>
-
-          <div class="publication-card-body">
-            <h3>MambaSEE: Event-Guided Broad-Range Brightness Restoration</h3>
-            <p class="authors"><strong>Mingchao Xu</strong>, Yunfan Lu</p>
-            <p class="publication-venue"><strong>ICLR 2027</strong></p>
-            <p class="publication-summary">Combines RGB frames and event data to restore images to a target exposure across low, normal, and high light.</p>
-            <div class="paper-links">
-              <a href="https://arxiv.org/pdf/2612.32010" target="_blank" rel="noreferrer" aria-label="arXiv: MambaSEE"><span aria-hidden="true">&#128196;</span> arXiv</a>
-              <a href="MambaSEE/index.html" aria-label="Project Page: MambaSEE"><span aria-hidden="true">💻</span> Project Page</a>
+            <div class="career-panel">
+              <div class="career-panel-head">
+                <span>Education &amp; Honors</span>
+                <span class="career-panel-count tabular">02 DEGREES</span>
+              </div>
+              <ol class="edu-list" aria-label="Education">
+                <li class="edu-item">
+                  <div class="edu-top">
+                    <time class="edu-period">2017 — 2020</time>
+                    <span class="honor-badge">Top 5%</span>
+                  </div>
+                  <div class="edu-school">University of Chinese Academy of Sciences</div>
+                  <div class="edu-degree">M.Eng., Computer Application Technology</div>
+                  <div class="edu-unit">Institute of Automation, CAS</div>
+                </li>
+                <li class="edu-item">
+                  <div class="edu-top">
+                    <time class="edu-period">2013 — 2017</time>
+                    <span class="honor-badge">Top 5%</span>
+                  </div>
+                  <div class="edu-school">Harbin Institute of Technology</div>
+                  <div class="edu-degree">B.Eng., Automation</div>
+                  <div class="edu-unit">Honors School</div>
+                </li>
+              </ol>
             </div>
           </div>
-        </article>
+        </section>
 
-        <article class="publication-card">
-          <figure class="publication-preview">
-            <div class="publication-badge" aria-hidden="true">ECCV W 2026</div>
-            <a class="publication-thumbnail" href="assets/see-challenge-low-light-comparison.png" target="_blank" rel="noreferrer" aria-label="View the full-size SEE Challenge comparison (opens in a new tab)">
-              <img
-                class="publication-figure"
-                src="assets/see-challenge-low-light-comparison.png"
-                alt="SEE Challenge low-to-normal comparison: events, underexposed input, reference, and restored outputs"
-                width="806"
-                height="504"
-                loading="lazy"
-                decoding="async"
-              >
-              <span aria-hidden="true">&#8599;</span>
-            </a>
-          </figure>
+        <section id="contact" class="section" aria-labelledby="contact-heading">
+          <div class="section-header">
+            <span class="section-index" aria-hidden="true">06</span>
+            <h2 id="contact-heading" class="section-title">Contact</h2>
+            <span class="section-rule" aria-hidden="true"></span>
+          </div>
 
-          <div class="publication-card-body">
-            <h3>SEE Challenge: Event-Guided Brightness Adjustment under Broad Lighting &mdash; Methods and Results</h3>
-            <p class="authors">
-              Yunfan Lu, <strong>Mingchao Xu</strong>, Hanyu Zhou, Shaoyu Liu, Haoyue Liu, Peiqi Duan, Shihan Peng,
-              Yinqiang Zheng, Boxin Shi, Kuk-Jin Yoon, Gim Hee Lee, Hui Xiong, Davide Scaramuzza
-            </p>
-            <p class="publication-venue"><strong>ECCVW 2026</strong> · Challenge Report</p>
-            <p class="publication-summary">Compares how challenge submissions use event data to restore RGB images under low light, overexposure, and mixed lighting.</p>
-            <div class="paper-links">
-              <a href="https://arxiv.org/abs/2609.29347" target="_blank" rel="noreferrer" aria-label="arXiv: SEE Challenge"><span aria-hidden="true">&#128196;</span> arXiv</a>
+          <div class="contact-instrument">
+            <p class="contact-prompt">For research discussion or industry collaboration, please feel free to get in touch.</p>
+            <div class="contact-actions">
+              <a class="contact-primary-btn" href="mailto:mingchao.xu.casia@gmail.com">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="1.75" y="3.25" width="12.5" height="9.5" rx="1.5" />
+                  <path d="M2.25 4.25L8 8.75l5.75-4.5" />
+                </svg>
+                <span>mingchao.xu.casia@gmail.com</span>
+              </a>
+              <a class="contact-secondary-btn" href="https://scholar.google.com/citations?hl=zh-CN&amp;user=CR65p5YAAAAJ" target="_blank" rel="noreferrer">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M8 2.25L1.5 6l6.5 3.75L14.5 6 8 2.25z" />
+                  <path d="M4 7.7v3.3c0 1.1 1.8 2.25 4 2.25s4-1.15 4-2.25V7.7" />
+                </svg>
+                <span>Google Scholar</span>
+              </a>
+              <a class="contact-secondary-btn" href="https://github.com/MingChaoXu" target="_blank" rel="noreferrer">
+                <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                  <path d="M8 1.2a6.8 6.8 0 0 0-2.15 13.25c.34.06.46-.15.46-.33v-1.18c-1.88.41-2.28-.8-2.28-.8-.3-.78-.75-.99-.75-.99-.62-.42.05-.41.05-.41.68.05 1.04.7 1.04.7.61 1.04 1.6.74 1.99.56.06-.44.24-.74.43-.91-1.5-.17-3.08-.75-3.08-3.34 0-.74.26-1.34.7-1.82-.07-.17-.3-.86.07-1.79 0 0 .57-.18 1.87.7a6.5 6.5 0 0 1 3.4 0c1.3-.88 1.87-.7 1.87-.7.37.93.14 1.62.07 1.79.44.48.7 1.08.7 1.82 0 2.6-1.58 3.17-3.09 3.34.24.21.46.63.46 1.26v1.87c0 .18.12.4.47.33A6.8 6.8 0 0 0 8 1.2z" />
+                </svg>
+                <span>GitHub</span>
+              </a>
             </div>
           </div>
-        </article>
+        </section>
 
-        <article class="publication-card">
-          <figure class="publication-preview">
-            <div class="publication-badge" aria-hidden="true">ECCV W 2026</div>
-            <a class="publication-thumbnail" href="assets/event-imaging-survey-overview.svg" target="_blank" rel="noreferrer" aria-label="View the full-size event imaging survey overview (opens in a new tab)">
-              <img
-                class="publication-figure"
-                src="assets/event-imaging-survey-overview.svg"
-                alt="Survey overview connecting imaging models and sensors to image and video enhancement and advanced event-based imaging tasks"
-                width="692"
-                height="240"
-                loading="lazy"
-                decoding="async"
-              >
-              <span aria-hidden="true">&#8599;</span>
-            </a>
-          </figure>
-
-          <div class="publication-card-body">
-            <h3>From Events to Enhancement: A Survey on Event-Based Imaging Technologies</h3>
-            <p class="authors">
-              Yunfan Lu, Xiaogang Xu, Pengteng Li, Yusheng Wang, Yi Cui, Huizai Yao, <strong>Mingchao Xu</strong>, Hui Xiong
-            </p>
-            <p class="publication-venue"><strong>ECCVW 2026</strong> · Survey</p>
-            <p class="publication-summary">Surveys event-based image and video enhancement, from sensor fundamentals to emerging applications and open problems.</p>
-            <div class="paper-links">
-              <a href="https://arxiv.org/abs/2505.05488" target="_blank" rel="noreferrer" aria-label="arXiv: From Events to Enhancement"><span aria-hidden="true">&#128196;</span> arXiv</a>
-            </div>
+        <footer class="site-footer">
+          <div class="footer-meta">
+            <span class="tabular">&copy; <span id="current-year"></span> Mingchao Xu</span>
+            <span class="footer-sep" aria-hidden="true">/</span>
+            <span>Last updated December 2026</span>
           </div>
-        </article>
+          <a class="back-to-top" href="#about">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="8" y1="13" x2="8" y2="3.5" />
+              <polyline points="4 7.25 8 3.25 12 7.25" />
+            </svg>
+            <span>Back to top</span>
+          </a>
+        </footer>
+      </main>
+    </div>
 
-        <article class="publication-card">
-          <figure class="publication-preview">
-            <div class="publication-badge" aria-hidden="true">ICFHR 2020 <span>Oral</span></div>
-            <a class="publication-thumbnail" href="assets/srr-gan-domain-adaptation.png" target="_blank" rel="noreferrer" aria-label="View the full-size SRR-GAN training diagram (opens in a new tab)">
-              <img
-                class="publication-figure"
-                src="assets/srr-gan-domain-adaptation.png"
-                alt="SRR-GAN domain-adversarial training diagram with a recognizer and domain discriminator"
-                width="624"
-                height="386"
-                loading="lazy"
-                decoding="async"
-              >
-              <span aria-hidden="true">&#8599;</span>
-            </a>
-          </figure>
-
-          <div class="publication-card-body">
-            <h3>SRR-GAN: Super-Resolution based Recognition with GAN for Low-Resolved Text Images</h3>
-            <p class="authors">
-              <a href="https://scholar.google.com/citations?hl=zh-CN&amp;user=CR65p5YAAAAJ" target="_blank" rel="noreferrer"><strong>Ming-Chao Xu</strong></a>, Fei Yin, Cheng-Lin Liu
-            </p>
-            <p class="publication-venue"><strong>ICFHR 2020</strong> · Oral Presentation · pp. 1–6</p>
-            <p class="publication-keywords"><strong>Keywords:</strong> Text Image Super-Resolution, Text Recognition, Generative Adversarial Learning</p>
-            <div class="paper-links" aria-label="Publication resources">
-              <a href="https://doi.org/10.1109/ICFHR2020.2020.00012" target="_blank" rel="noreferrer"><span aria-hidden="true">💻</span> IEEE Xplore</a>
-              <a href="https://dblp.org/rec/conf/icfhr/XuYL20" target="_blank" rel="noreferrer"><span aria-hidden="true">↗</span> DBLP</a>
-            </div>
-          </div>
-        </article>
-      </section>
-
-      <section id="experience" class="content-section">
-        <header class="section-header">
-          <h2>Experience</h2>
-        </header>
-
-        <div class="experience-list">
-          <article class="experience-item">
-            <time>2025.05 — Present</time>
-            <div>
-              <h3>China Telecom, Suzhou</h3>
-              <p>AI R&amp;D and Solution Engineering</p>
-            </div>
-          </article>
-          <article class="experience-item">
-            <time>2024.04 — 2025.05</time>
-            <div><h3>Momenta</h3><p>Algorithm Researcher, DDOD Perception</p></div>
-          </article>
-          <article class="experience-item">
-            <time>2023.02 — 2024.03</time>
-            <div><h3>HoloMatic</h3><p>Algorithm Researcher, Perception</p></div>
-          </article>
-          <article class="experience-item">
-            <time>2021.03 — 2023.02</time>
-            <div><h3>Alibaba · Amap</h3><p>Algorithm Researcher, Vision R&amp;D Center</p></div>
-          </article>
-          <article class="experience-item">
-            <time>2018 — 2020</time>
-            <div><h3>SenseTime</h3><p>Research Intern, Face Anti-Spoofing &amp; Industrial Vision</p></div>
-          </article>
-        </div>
-      </section>
-
-      <section class="content-section education-section">
-        <header class="section-header compact"><h2>Education</h2></header>
-        <div class="education-list">
-          <article class="education-item">
-            <time>2017 — 2020</time>
-            <h3>University of Chinese Academy of Sciences</h3>
-            <p>M.Eng., Computer Application Technology<br />Institute of Automation, CAS · Top 5%</p>
-          </article>
-          <article class="education-item">
-            <time>2013 — 2017</time>
-            <h3>Harbin Institute of Technology</h3>
-            <p>B.Eng., Automation<br />Honors School · Top 5%</p>
-          </article>
-        </div>
-      </section>
-
-      <section id="contact" class="contact-section">
-        <h2>Contact</h2>
-        <p>For research discussion or industry collaboration, please feel free to get in touch.</p>
-        <a class="contact-email" href="mailto:mingchao.xu.casia@gmail.com">
-          <img src="./assets/icons/mail.svg" alt="" aria-hidden="true" />
-          <span>mingchao.xu.casia@gmail.com</span>
-        </a>
-      </section>
-    </main>
-
-    <footer class="site-footer">
-      <div class="footer-inner">
-        <span>© <span id="current-year"></span> Mingchao Xu</span>
-        <span>Last updated December 2026</span>
-        <a href="#about">Back to top</a>
+    <div id="figure-preview" class="figure-preview" role="tooltip" hidden aria-hidden="true">
+      <div class="figure-preview-header">
+        <span id="figure-preview-tag" class="figure-preview-tag">FIGURE PREVIEW</span>
+        <span>CLICK TO OPEN FULL RESOLUTION</span>
       </div>
-    </footer>
-
-    <div class="publication-zoom" hidden aria-hidden="true">
-      <figure class="publication-zoom-sheet"><figcaption></figcaption></figure>
+      <div class="figure-preview-plate">
+        <img id="figure-preview-img" alt="" decoding="async" />
+      </div>
+      <div id="figure-preview-caption" class="figure-preview-caption"></div>
     </div>
   </body>
 </html>

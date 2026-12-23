@@ -5,8 +5,8 @@ An English, responsive academic homepage for [mingchaoxu.github.io](https://ming
 ## Structure
 
 - `index.html` — academic profile, news, selected projects, publications, experience, and education
-- `styles.css` — restrained academic layout with responsive desktop and mobile views
-- `script.js` — mobile navigation and active section navigation
+- `styles.css` — light academic left-rail dossier layout with responsive desktop and mobile views
+- `script.js` — mobile navigation drawer, active section tracking, and publication figure hover preview
 - `assets/mingchao-xu.jpg` — current profile photo
 - `assets/icons/` — local contact icons for email, Google Scholar, and GitHub
 
